@@ -1,75 +1,54 @@
 ---
 title: "Instalar NVM en Ubuntu 20.04"
-description: Node Versión Manager (NVM) es una herramienta que nos permite administrar múltiples versiones de Node.js, aprende a instalarlo en WSL2 en Windows 11.
+description: "Instala NVM en Ubuntu 20.04 o WSL2, configura Node.js 24 LTS y cambia de versión sin tocar la instalación del sistema."
 pubDate: "2021-10-14T02:33:37.383Z"
+updatedDate: '2026-12-08'
 tags: [ubuntu, javascript, recursos]
 heroImage: "/blog-placeholder.jpg"
 ---
 
-**Node Versión Manager** (**NVM**) es una herramienta que nos permite administrar múltiples versiones de **Node.js**. Gracias a NVM podemos instalar las versiones más recientes de node.js incluido npm o instalar una versión especifica y poder cambiar entre versiones fácilmente desde la línea de comandos.
+Si dos proyectos necesitan versiones distintas de Node.js, no tienes que reinstalarlo cada vez. Con [Node Version Manager (NVM)](https://github.com/nvm-sh/nvm) puedes instalar varias versiones y cambiar entre ellas desde la terminal. Si usas WSL2, abre la terminal de Ubuntu, no PowerShell.
 
-Previamente aprendimos a [instalar WSL2 en Windows 11](https://gndx.dev/blog/instalar-wsl2-en-windows-11) ahora vamos a instalar Node.js por medio de NVM para trabajar nuestros proyectos construidos en JavaScript dentro de la configuración de Ubuntu 20.04 que instalamos con WSL2 en Windows 11.
+> Ubuntu 20.04 dejó de recibir mantenimiento de seguridad estándar en mayo de 2025. Para una instalación nueva, usa una versión LTS de Ubuntu que siga recibiendo soporte. Si necesitas quedarte en 20.04, revisa las [opciones de mantenimiento extendido de Canonical](https://ubuntu.com/20-04).
 
 ### Instalar NVM en Ubuntu 20.04
 
-```
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+Si no tienes `curl`, instálalo primero con `sudo apt update && sudo apt install curl`. Después ejecuta el [instalador oficial de NVM](https://github.com/nvm-sh/nvm#installing-and-updating):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
 ```
 
-Ahora vamos a activar la variable de entorno para NVM con el siguiente comando:
+Cierra y vuelve a abrir la terminal. Comprueba que se cargó NVM:
 
-```
-source ~/.bashrc
-```
-
-Ahora vamos a verificar que tengamos instalado NVM y funcionando.
-
-```
+```bash
+command -v nvm
 nvm --version
 ```
 
-### Instalar Node.js en su última versión
+Si `command -v nvm` no muestra nada, carga el archivo de configuración donde el instalador agregó NVM: `source ~/.bashrc` en Bash o `source ~/.zshrc` en Zsh. Vuelve a comprobarlo. Usa `command -v` en lugar de `which`: NVM es una función de la terminal.
 
-```
-nvm install node
-```
+### Instalar Node.js 24 LTS
 
-![instalar node.js en Ubuntu](https://arepa.s3.amazonaws.com/nvm-nodejs.png)
+Voy a usar [Node.js 24 LTS](https://nodejs.org/en/about/previous-releases) como ejemplo. Si tu proyecto ya indica otra versión, instala la que te pide. Comprueba Node.js y npm por separado:
 
-Ahora comprobamos que tengamos Node.js y npm instalados.
-
-```
-node --version | npm --version
-```
-
-#### instalar una versión especifica de Node.js
-
-```
-nvm install 14.18.1 // Node LTS
+```bash
+nvm install 24
+nvm use 24
+nvm alias default 24
+node --version
+npm --version
 ```
 
-#### Listar las versiones instaladas
+### Cambiar entre versiones de Node.js
 
-```
+Si otro proyecto necesita Node.js 22, instálalo una vez y cambia de versión cuando lo necesites. Con `nvm ls` ves cuáles tienes instaladas:
+
+```bash
 nvm ls
+nvm install 22
+nvm use 22
+nvm use 24
 ```
 
-#### Cambiar entre versiones de Node.js
-
-```
-nvm use 14.18.1 | 16.11.1
-```
-
-#### Eliminar una versión de Node.js
-
-```
-nvm uninstall 14.18.1
-```
-
-**NVM** nos permite instalar y administrar correctamente las versiones de Node.js que necesitemos para nuestros proyectos.
-
-![instalar nvm en Ubuntu](https://arepa.s3.amazonaws.com/ls-nvm.png)
-
-**Nota:** _Si estás trabajando con zsh o algún otro perfil en tu sistema operativo GNU/Linux debes de activar la variable de entorno de NVM._
-
-Más informacion en el repositorio de GitHub: [nvm-sh/nvm](https://github.com/nvm-sh/nvm)
+Si ya no necesitas Node.js 22, cámbiate a otra versión y ejecuta `nvm uninstall 22`.
