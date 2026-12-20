@@ -15,6 +15,7 @@ export interface NavigationLink {
 
 interface Props {
   locale?: Locale;
+  alternateUrls?: Partial<Record<Locale, string>>;
 }
 
 const { locale = 'es' } = Astro.props;
@@ -68,7 +69,7 @@ const isHome = Astro.url.pathname === homeUrl;
       </nav>
 
       <div class='ml-auto flex items-center gap-2 md:ml-0'>
-        <LanguageSwitcher locale={locale} />
+        <LanguageSwitcher locale={locale} alternateUrls={Astro.props.alternateUrls} />
         <BlogSearch locale={locale} />
 
         <button id='theme-toggle' class='nd-theme-btn hidden md:flex' aria-label='Toggle theme' title='Toggle dark/light mode'>

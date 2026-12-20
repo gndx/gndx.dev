@@ -4,13 +4,13 @@ description: 'Em um mundo onde a inteligência artificial (IA) avança continuam
 pubDate: '2023-12-06T20:28:08.628Z'
 heroImage: 'https://s3.amazonaws.com/gndx.dev/la-ia-mas-poderosa-gemini-google.png'
 categories:
-  - 'eu'
+  - 'ia'
 authors:
   - 'gndx'
 tags:
   - 'Google'
-  - 'Gêmeos'
-  - 'eu'
+  - 'Gemini'
+  - 'ia'
   - 'inteligência artificial'
 ---
 

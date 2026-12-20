@@ -8,7 +8,7 @@ categories:
 authors:
   - 'gndx'
 tags:
-  - 'urdidura'
+  - 'warp'
   - 'terminal'
   - 'oh meuzsh'
 ---

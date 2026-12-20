@@ -53,14 +53,13 @@ Configured in `astro.config.mjs`:
 
 - `@astrojs/mdx`
 - `@astrojs/sitemap`
-- `astro-robots-txt`
 - `astro-compress`
 - Tailwind Vite plugin
 - `vite-plugin-pwa` using `src/utils/manifest.ts`
 
 ## YouTube Data Flow
 
-1. Set `API_KEY` and `CHANNEL_ID` in `.env`.
+1. Set `API_KEY` in `.env`. The optional `CHANNEL_ID` defaults to the GNDX channel.
 2. Run `npm run youtube`.
 3. Script `scripts/youtube.cjs` fetches latest videos and writes to `src/config/youtube.json`.
 4. UI consumes that file in `src/components/FeaturedVideos.astro`.

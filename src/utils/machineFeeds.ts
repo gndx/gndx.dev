@@ -35,8 +35,8 @@ const getPostMarkdownUrl = (locale: Locale, slug: string) =>
 const getAuthorUrl = (locale: Locale) =>
   `${config.site.base_url}${getLocalePrefix(locale)}/about/`;
 
-const getPostImageUrl = (heroImage: string | undefined, locale: Locale, slug: string) => {
-  if (heroImage) {
+export const getPostImageUrl = (heroImage: string | undefined, locale: Locale, slug: string) => {
+  if (heroImage && heroImage !== '/blog-placeholder.jpg') {
     return heroImage.startsWith('http')
       ? heroImage
       : new URL(heroImage, config.site.base_url).toString();

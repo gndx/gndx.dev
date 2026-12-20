@@ -4,13 +4,13 @@ description: 'Warp é um terminal reinventado que combina ferramentas colaborati
 pubDate: '2025-02-26T20:25:36.661Z'
 heroImage: 'https://gndx.blob.core.windows.net/gndx/warp-terminal-windows-11.png'
 categories:
-  - 'urdidura'
+  - 'warp'
   - 'terminal'
   - 'Windows'
 authors:
   - 'gndx'
 tags:
-  - 'urdidura'
+  - 'warp'
   - 'terminal'
   - 'ferramentas'
 ---

@@ -3,7 +3,6 @@ import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 import Compress from 'astro-compress';
 import sitemap from '@astrojs/sitemap';
-import robotsTxt from 'astro-robots-txt';
 import { VitePWA } from 'vite-plugin-pwa';
 
 import { manifest } from './src/utils/manifest';
@@ -82,19 +81,6 @@ export default defineConfig({
       filter(page) {
         const pathname = new URL(page).pathname;
         return !/^\/(?:en\/|pt\/)?tags(?:\/|$)/.test(pathname);
-      }
-    }),
-    robotsTxt({
-      policy: [
-        { userAgent: 'OAI-SearchBot', allow: '/' },
-        { userAgent: 'PerplexityBot', allow: '/' },
-        { userAgent: '*', allow: '/' }
-      ],
-      transform(content) {
-        return content.replace(
-          'User-agent: *\nAllow: /',
-          'User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no, use=reference\nAllow: /'
-        );
       }
     })
   ],

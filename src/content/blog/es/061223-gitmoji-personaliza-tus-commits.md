@@ -1,6 +1,7 @@
 ---
-title: "Haz tus mensajes de GIT Commit con GitMoji"
-description: "Crea los mejores mensajes para GIT Commit y ponle estilo e intención, utiliza gitmoji como un estándar para tus mensajes."
+title: "Gitmoji en Git y ejemplos de commits con emojis"
+description: "Aprende qué significa cada emoji en un commit y cómo instalar gitmoji-cli para elegirlo desde la terminal con gitmoji -c."
+updatedDate: '2026-12-19'
 pubDate: "2023-12-06T17:51:59.193Z"
 heroImage: "https://s3.amazonaws.com/gndx.dev/commits-con-estilo-gitmoji.png"
 categories: ["git"]
@@ -8,38 +9,35 @@ authors: ["gndx"]
 tags: ["github", "git", "gitmoji"]
 ---
 
-"Crea los mejores mensajes para GIT Commit y ponle estilo e intención, utiliza gitmoji como un estándar para tus mensajes en tus proyectos.
+Gitmoji es una convención para mostrar la intención de un commit con un emoji. En un historial de Git, puedes distinguir una corrección de una función nueva antes de leer el mensaje completo.
 
-¿Qué es GitMoji y Cómo Mejora la Comunicación en Proyectos?
-GitMoji es una herramienta que introduce un estándar visual único para los mensajes de tus commits. Su función principal es la de proporcionar una forma clara y eficiente de comunicar las intenciones y los cambios en un proyecto. Esta herramienta se ha vuelto fundamental en muchos entornos, tanto profesionales como personales, debido a su capacidad para simplificar y clarificar la comunicación en los equipos de trabajo.
+## Ejemplos de mensajes de commit
 
-¿Cómo Instalar GitMoji?
+- 🐛 Corrige el cálculo de impuestos en el carrito
+- ✨ Agrega búsqueda por título al blog
+- 📝 Documenta la instalación en Ubuntu
 
-Con un simple comando en tu terminal puedes agregarlo a tu sistema como un paquete global.
+## Cómo usar gitmoji-cli
 
+Puedes pegar el emoji directamente en tu mensaje de Git. Si prefieres elegirlo desde la terminal, instala la herramienta una vez.
+
+```bash
+npm install -g gitmoji-cli
 ```
-npm i -g gitmoji-cli
-```
 
+Dentro de tu repositorio, prepara los cambios con `git add`, revisa lo que vas a incluir y abre el selector interactivo.
 
-¿Cómo Funciona GitMoji en la Práctica?
-El proceso de utilizar GitMoji es sencillo pero poderoso. Los usuarios pueden acceder a una amplia gama de emojis y elementos visuales en su sitio web, lo que les permite seleccionar los más adecuados para representar distintos aspectos de su trabajo, como actualizaciones, nuevas características, correcciones críticas, y más. Estos elementos visuales facilitan la identificación rápida de la naturaleza de cada cambio o adición en el proyecto.
-
-Inicializar GitMoji antes de enviar un commit:
-
-```
+```bash
+git diff --cached
 gitmoji -c
 ```
 
-¿Cuáles son los Beneficios de Usar GitMoji en Proyectos?
-El uso de GitMoji en proyectos trae consigo múltiples beneficios. Permite una comunicación más eficiente y efectiva dentro de los equipos, facilita la identificación y seguimiento de cambios específicos, y mejora la gestión de proyectos. Además, su uso se ha extendido a varios ámbitos, demostrando su versatilidad y efectividad en diferentes tipos de proyectos, desde desarrollos open source hasta iniciativas personales.
+[Gitmoji](https://gitmoji.dev/) · [gitmoji-cli](https://github.com/carloscuesta/gitmoji-cli)
 
-GitMoji representa una herramienta invaluable en el ámbito de la programación y los commits, demostrando cómo los elementos visuales pueden mejorar significativamente la comunicación y gestión en diversos proyectos. Su facilidad de uso y los beneficios que aporta lo convierten en un estándar digno de consideración para cualquier equipo de trabajo.
-
-<div className="video-wrapper">
-	<iframe
+<div class="video-wrapper">
+	<iframe loading="lazy"
 		src="https://www.youtube.com/embed/P-M7ZGa22sI"
-		title="YouTube video player"
+		title="Gitmoji CLI"
 		frameborder="0"
 		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
 		allowfullscreen

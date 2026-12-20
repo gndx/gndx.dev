@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js 20+ recommended
+- Node.js 22.23.4 or newer
 - npm (project currently uses `package-lock.json`)
 
 ## Local Development
@@ -68,14 +68,12 @@ authors: ["gndx"]
 ## 5) Scripts
 
 - `npm run youtube` updates `src/config/youtube.json` from YouTube Data API.
-  - Requires `.env` values:
-    - `API_KEY`
-    - `CHANNEL_ID`
+  - Set `API_KEY` in `.env` to enable updates. Override `CHANNEL_ID` only for a different channel. Without a key, builds use the checked-in cache.
 - `npm run newpost` runs `astro-md-generator`.
 
 ## Validation Checklist
 
-- `npm run build` passes.
+- `npm test` passes.
 - New/updated content renders correctly in:
   - `/`
   - `/blog`

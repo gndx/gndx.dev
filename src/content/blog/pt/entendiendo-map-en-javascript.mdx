@@ -1,6 +1,7 @@
 ---
-title: 'Compreendendo “mapa()” em Javascript'
-description: 'Quando temos que trabalhar com Arrays em JavaScript, existem diversas opções disponíveis com as quais podemos iterar, transformar ou manipular nossos arrays.'
+title: "Como usar map() em JavaScript com exemplos de arrays"
+description: "Transforme um array de objetos com map(), use o índice, evite undefined e compare map(), filter() e forEach()."
+updatedDate: '2026-12-19'
 pubDate: 2019-05-27T00:00:00.000Z
 tags:
   - 'javascript'
@@ -9,60 +10,38 @@ tags:
 heroImage: '/blog-placeholder.jpg'
 ---
 
-Quando temos que trabalhar com **Arrays em JavaScript**, existem diversas opções disponíveis com as quais podemos iterar, transformar ou manipular nossos arrays. Desta vez vamos falar sobre como funciona "**Array.prototype.map()**", método que podemos usar em arrays em JavaScript.
-
-O site MDN da Mozilla explica sua funcionalidade da seguinte forma:
-
-> O método map() cria um novo array com os resultados da chamada à função indicada aplicados a cada um de seus elementos.
-
-**Mas o que isso significa na prática?** O método map() nos permite retornar um novo array de dados baseado em um array. Ou seja, não alteramos os dados do array original, agora temos um novo array com os valores resultantes.
-
-**Vamos colocar um problema e resolvê-lo com o método map(). **
-Temos uma lista de produtos que um usuário irá comprar e queremos obter apenas os nomes dos produtos que deseja comprar.
-
-Para entender um pouco mais o exemplo, vamos resolvê-lo sem o método map(), para isso utilizaremos o método for().
+O método `map()` do JavaScript cria um novo array com o resultado da função aplicada a cada elemento. Para extrair os nomes de uma lista de produtos, basta uma expressão.
 
 ```js
-const produtos = [
-  { id: "1", name: "shirt", category: "clothing" },
-  { id: "2", name: "Sports Tennis", category: "accessories" },
-  { id: "3", name: "Casual shoes", category: "footwear" },
-  { id: "4", name: "skirt", category: "clothing" },
-  { id: "5", name: "tie", category: "clothing" },
+const products = [
+  { id: 1, name: "Shirt", price: 20 },
+  { id: 2, name: "Shoes", price: 50 }
 ];
 
-deixe nameOfProducts = [];
-
-for (seja i = 0; i <produtos.comprimento; i++) {
-  nameOfProducts.push(products[i].name);
-}
-
-console.log(nomeDeProdutos); // ["camisa","Tênis Esportivo","Sapatos casuais","saia","gravata"]
+const names = products.map(product => product.name);
+console.log(names); // ["Shirt", "Shoes"]
 ```
 
-**Agora vamos resolver o problema com o método map()**
-map() recebe como parâmetro uma função que recebe 3 parâmetros, o elemento atual, o índice do elemento atual e o array original.
+## Como funciona o callback
+
+A função recebe o elemento, seu índice e o array original. O índice começa em zero. Ao usar chaves na função, inclua `return` para evitar valores `undefined`.
 
 ```js
-    array.map(função(item atual, índice, array original) {  ... código });
-
-const produtos = [
-        { id: "1", name: "shirt", category: "clothing" },
-        { id: "2", name: "Sports Tennis", category: "accessories" },
-        { id: "3", name: "Casual shoes", category: "footwear" },
-        { id: "4", name: "skirt", category: "clothing" },
-        { id: "5", name: "tie", category: "clothing" }
-    ]
-    deixe nameOfProducts = produtos.map((produto, índice, array) => {
-        // Cómo solo queremos los nombres, retornamos "name".
-        return product.name;
-    })
-
-console.log(nomeDeProdutos2); // ["camisa", "Tênis Esportivo", "Calçados casuais", "saia", "gravata"]
+const labels = products.map((product, index) => {
+  return `${index + 1}. ${product.name}`;
+});
+console.log(labels); // ["1. Shirt", "2. Shoes"]
 ```
 
-Para concluir:
+## map(), forEach() e filter()
 
-Como podemos ver, reduzimos o nosso código, agora está mais legível, fácil de entender e simplificado.  A funcionalidade do .map() pode ser estendida com outros métodos e usada de forma poderosa, deixo para vocês a [documentação do MDN](https://developer.mozilla.org/es/docs/Web/JavaScript/Referencia/Objetos_globales/Array/map) caso queiram ver exemplos mais práticos.
+Use `map()` para transformar produtos, `filter()` para selecionar alguns e `forEach()` para executar uma ação. Para listar os nomes dos produtos que custam menos de 30, combine os dois primeiros.
 
-Convido você a definir alguns desafios e resolvê-los usando o método map(). Se você tiver dúvidas, deixe seus comentários ou perguntas. Eles sempre serão apreciados!
+```js
+const affordable = products.filter(p => p.price < 30).map(p => p.name);
+console.log(affordable); // ["Shirt"]
+```
+
+Mesmo com um novo array, os objetos podem ser compartilhados. Para alterar um preço sem modificar o produto original, retorne uma cópia com `products.map(p => ({ ...p, price: p.price * 2 }))`.
+
+[MDN · Array.prototype.map()](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/map)

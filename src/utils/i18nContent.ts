@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { Locale } from '@i18n/config';
-import { slugify, deslugify } from './slug';
+import { slugify } from './slug';
 
 export type BlogCollection = 'blogEs' | 'blogEn' | 'blogPt';
 
@@ -77,4 +77,4 @@ export const filterByTaxonomy = (
   posts: Awaited<ReturnType<typeof getPostsByLocale>>,
   key: 'tags' | 'categories',
   value: string
-) => posts.filter((post) => post.data[key].map((item) => deslugify(item)).includes(deslugify(value)));
+) => posts.filter((post) => post.data[key].some((item) => slugify(item) === slugify(value)));

@@ -1,0 +1,130 @@
+import assert from 'node:assert/strict';
+import { globSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { parse } from 'parse5';
+
+const root = 'dist/client';
+const read = file => readFileSync(root + '/' + file, 'utf8');
+const pages = new Set(globSync('**/index.html', { cwd: root }).map(file => '/' + file.slice(0, -10)));
+const locales = ['es', 'en', 'pt'];
+const posts = JSON.parse(read('api/blog-search.json'));
+
+test('Search and feeds cover the published posts in each language', () => {
+  assert.equal(new Set(posts.map(post => post.url)).size, posts.length);
+  for (const lang of locales) {
+    const prefix = lang === 'es' ? '' : lang + '/';
+    const entries = posts.filter(post => post.locale === lang);
+    assert.ok(entries.length);
+    assert.equal(JSON.parse(read(prefix + 'feed.json')).items.length, entries.length);
+    assert.match(read(prefix + 'rss.xml'), /<rss\b/);
+    for (const entry of entries) {
+      assert.ok(entry.title && entry.body && pages.has(entry.url), entry.url);
+    }
+  }
+});
+
+function* elements(node) {
+  if (node.tagName) yield node;
+  for (const child of node.childNodes ?? []) yield* elements(child);
+}
+
+test('Language links resolve and taxonomy pages contain posts', () => {
+  assert.ok(pages.has('/'));
+  for (const path of pages) {
+    const languages = new Set();
+    let hasPost = false;
+    for (const node of elements(parse(read(path.slice(1) + 'index.html')))) {
+      if (node.tagName === 'article') hasPost = true;
+      if (node.tagName !== 'a') continue;
+      const attrs = Object.fromEntries(node.attrs.map(({ name, value }) => [name, value]));
+      const lang = attrs['data-lang'];
+      if (!lang) continue;
+      languages.add(lang);
+      assert.ok(pages.has(attrs.href), path + ' -> ' + attrs.href);
+      assert.equal(attrs.href.match(/^\/(en|pt)\//)?.[1] ?? 'es', lang, path);
+      if (posts.some(post => post.url === path)) {
+        assert.ok(posts.some(post => post.url === attrs.href), attrs.href);
+      }
+    }
+    assert.deepEqual(languages, new Set(locales), path);
+    if (/\/(tags|categories)\/[^/]+\/$/.test(path)) assert.ok(hasPost, path);
+  }
+});
+
+test('Discovery and PWA assets are present', () => {
+  assert.match(read('robots.txt'), /Sitemap: https:\/\/gndx.dev\/sitemap-index.xml/);
+  assert.match(read('sitemap-index.xml'), /<sitemapindex/);
+  assert.ok(JSON.parse(read('manifest.webmanifest')).icons.length);
+  for (const file of ['registerSW.js', 'sw.js']) assert.ok(read(file).length);
+});
+
+test('Article previews render different titles in each language', () => {
+  for (const lang of locales) {
+    const entries = posts.filter(post => post.locale === lang);
+    const preview = post => readFileSync(root + '/og' + post.url.replace(/\/$/, '.png'));
+    const first = entries[0];
+    const other = entries.find(post => post.title !== first.title);
+    assert.ok(!preview(first).equals(preview(other)), lang);
+  }
+});
+
+test('Sitemap, canonical URLs, language alternates and article metadata agree', () => {
+  const site = 'https://gndx.dev';
+  const listed = new Set([...read('sitemap-0.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]));
+  const alternates = new Map();
+  const articles = new Set(posts.map(post => post.url));
+  for (const path of pages) {
+    const url = site + path;
+    const links = new Map();
+    const canonical = [];
+    const schemas = [];
+    let robots, image, description;
+    let headings = 0;
+    for (const node of elements(parse(read(path.slice(1) + 'index.html')))) {
+      if (node.tagName === 'h1') headings++;
+      if (!['link', 'meta', 'script', 'a'].includes(node.tagName)) continue;
+      const a = Object.fromEntries(node.attrs.map(({ name, value }) => [name, value]));
+      if (node.tagName === 'a' && a.href) {
+        const target = new URL(a.href, url);
+        if (target.origin === site && !/\.[^/]+$/.test(target.pathname)) {
+          assert.ok(pages.has(target.pathname.replace(/\/?$/, '/')), path + ' -> ' + target.pathname);
+        }
+      }
+      if (a.name === 'robots') robots = a.content;
+      if (a.name === 'description') description = a.content;
+      if (a.property === 'og:image') image = a.content;
+      if (a.rel === 'canonical') canonical.push(a.href);
+      if (a.hreflang && node.tagName === 'link') links.set(a.hreflang, a.href);
+      if (a.type === 'application/ld+json') schemas.push(JSON.parse(node.childNodes[0].value));
+    }
+    assert.equal(headings, 1, path);
+    assert.ok(description && robots, path);
+    assert.deepEqual(canonical, [url], path);
+    assert.equal(listed.delete(url), !robots.includes('noindex'), path);
+    alternates.set(url, links);
+    if (articles.has(path)) {
+      const article = schemas.find(schema => schema['@type'] === 'BlogPosting');
+      assert.equal(article.url, url);
+      assert.equal(article.image.url, image);
+      assert.ok(!image.endsWith('/blog-placeholder.jpg'), path);
+      if (image.startsWith(site + '/og/')) assert.ok(readFileSync(root + new URL(image).pathname).length);
+      assert.deepEqual(new Set(links.keys()), new Set([...locales, 'x-default']), path);
+    }
+  }
+  assert.equal(listed.size, 0);
+  for (const [url, links] of alternates) {
+    for (const href of links.values()) {
+      assert.ok([...alternates.get(href).values()].includes(url), url + ' -> ' + href);
+    }
+  }
+});
+
+test('Permanent redirects point to existing destinations without chains', () => {
+  for (const rule of read('_redirects').trim().split('\n')) {
+    const [from, to, status] = rule.trim().split(/\s+/);
+    if (status !== '301' || !to.startsWith('/')) continue;
+    assert.ok(!pages.has(from), from);
+    if (to.endsWith('/')) assert.ok(pages.has(to), rule);
+    else assert.ok(read(to.slice(1)).length);
+  }
+});

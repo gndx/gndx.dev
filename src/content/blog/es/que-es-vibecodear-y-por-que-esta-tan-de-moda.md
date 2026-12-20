@@ -1,6 +1,7 @@
 ---
-title: '¿Qué es vibecodear y por qué está tan de moda?'
-description: 'Vibecodear es crear software en modo flujo con IA para prototipar rápido, validar ideas y construir sin fricción inicial, pero con retos reales al pasar a producción.'
+title: "¿Qué es vibecodear? Ejemplo de vibe coding con IA"
+description: "Aprende qué significa vibecodear, cómo probar una idea con IA y qué revisar antes de publicar tu aplicación. Incluye un ejemplo paso a paso."
+updatedDate: '2026-12-19'
 pubDate: '2026-02-17T00:03:58.000Z'
 categories:
   - 'inteligencia artificial'
@@ -18,18 +19,19 @@ tags:
   - 'codex app'
 ---
 
-Vibecodear es crear software en modo flujo: partir de una idea, describirla con texto o voz y usar herramientas de IA para construir rápido, prototipar y probar sin clavarte desde el inicio en reglas rígidas. Suena liberador, pero también abre dilemas reales cuando quieres llevarlo a producción.
+**Vibecodear** es crear software describiendo lo que quieres a una IA y ajustando el resultado a medida que lo pruebas. El término viene de *vibe coding*. Puedes empezar con una idea en lenguaje natural y llegar a un prototipo sin escribir a mano cada línea de código.
 
-## ¿Qué significa “vibecodear” y por qué está tan de moda?
+## Un ejemplo de vibe coding
 
-Vibecodear (vibecoding) se entiende como una forma informal y creativa de programar. La prioridad no es seguir al pie de la letra arquitecturas formales o mejores prácticas, sino:
+Imagina que quieres dividir la cuenta de una cena. Empieza con una petición concreta.
 
-- entrar en el flow
-- experimentar rápido
-- construir guiado por intuición y velocidad
-- lanzar algo para ver qué pasa en el mundo real
+> Crea una página donde pueda escribir el total de una cuenta, elegir cuántas personas van a pagar y ver cuánto le toca a cada una en pesos colombianos.
 
-La moda viene de algo muy concreto: hoy puedes pedirle a una IA “hazme una app”, “hazme un juego” o “protótame esto” y obtienes resultados iterables en minutos.
+Prueba con 90.000 pesos y tres personas. Si ves 30.000 por persona, cambia el número de invitados a cero. ¿Qué pasa? Si aparece `Infinity`, ya tienes una segunda instrucción para la IA.
+
+> Acepta solo cantidades enteras de personas mayores que cero. Si el campo está vacío, muestra un mensaje y desactiva el botón de calcular.
+
+Ese ciclo de pedir, probar y corregir es lo que hace atractivo vibecodear. Antes de publicar, prueba también una cuenta que no se pueda repartir en pesos enteros y decide quién paga la diferencia.
 
 ## ¿Qué relación tiene el vibecoding con el low-code y el no-code?
 

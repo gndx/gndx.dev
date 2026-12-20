@@ -1,4 +1,6 @@
 ---
+import { getPostImageUrl } from '@utils/machineFeeds';
+import { getPostsByLocale } from '@utils/i18nContent';
 import Base from '@layouts/Base.astro';
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '@components/FormattedDate.astro';
@@ -8,7 +10,7 @@ import config from '@config/config.json';
 import { slugify } from '@utils/slug';
 import { type Locale, withLocalePath } from '@i18n/config';
 
-interface Props extends CollectionEntry<'blogEs'>['data'] {
+type Props = CollectionEntry<'blogEs'>['data'] & {
   locale?: Locale;
   ogImage?: string;
   alternateUrls?: Partial<Record<Locale, string>>;
@@ -33,12 +35,27 @@ const dateLocaleMap: Record<Locale, string> = {
 };
 const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const articleUrl = new URL(normalizedPath, config.site.base_url).toString();
-const articleImage = ogImage || heroImage;
-const imageUrl = articleImage
-  ? articleImage.startsWith('http')
-    ? articleImage
-    : new URL(articleImage, config.site.base_url).toString()
-  : undefined;
+const slug = normalizedPath.split('/').at(-2)!;
+const imageUrl = getPostImageUrl(ogImage || heroImage, locale, slug);
+const generated = imageUrl.startsWith(`${config.site.base_url}/og/`);
+const labels = {
+  es: { related: 'Artículos relacionados', updated: 'Actualizado' },
+  en: { related: 'Related articles', updated: 'Updated' },
+  pt: { related: 'Artigos relacionados', updated: 'Atualizado' }
+}[locale];
+const topics = (terms: string[]) => new Set(terms.map(slugify).filter(term =>
+  !['others', 'recursos', 'resources', 'tutorial', 'tutoriales', 'tutorials', 'tutoriais'].includes(term)
+));
+const currentTopics = topics([...tags, ...categories]);
+const related = (await getPostsByLocale(locale))
+  .filter(post => post.slug !== slug)
+  .map(post => ({
+    post,
+    score: [...topics([...post.data.tags, ...post.data.categories])].filter(term => currentTopics.has(term)).length
+  }))
+  .filter(item => item.score > 0)
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 3);
 const authorUrl = new URL(withLocalePath(locale, '/about'), config.site.base_url).toString();
 const personId = `${config.site.base_url}/#person`;
 const websiteId = `${config.site.base_url}/#website`;
@@ -52,24 +69,20 @@ const breadcrumbLabels: Record<Locale, { home: string; blog: string }> = {
 const blogPostingLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  '@id': `${articleUrl}#article`,
   url: articleUrl,
   headline: title,
   description,
   datePublished: pubDate.toISOString(),
   dateModified: (updatedDate || pubDate).toISOString(),
   inLanguage: locale,
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': articleUrl
-  },
+  '@id': `${articleUrl}#article`,
+  mainEntityOfPage: { '@id': `${articleUrl}#webpage` },
   ...(imageUrl
     ? {
         image: {
           '@type': 'ImageObject',
           url: imageUrl,
-          width: 1600,
-          height: 900
+          ...(generated ? { width: 1200, height: 630 } : {})
         }
       }
     : {}),
@@ -128,9 +141,10 @@ const serializedBreadcrumbLd = JSON.stringify(breadcrumbLd).replace(/</g, '\\u00
   socialTitle={title}
   description={description}
   socialDescription={description}
-  image={ogImage || heroImage}
-  imageWidth={1600}
-  imageHeight={900}
+  image={imageUrl}
+  imageAlt={title}
+  imageWidth={generated ? 1200 : null}
+  imageHeight={generated ? 630 : null}
   blogpost
   locale={locale}
   alternateUrls={alternateUrls}
@@ -155,13 +169,18 @@ const serializedBreadcrumbLd = JSON.stringify(breadcrumbLd).replace(/</g, '\\u00
               loading='lazy'
             />
           </figure>
-          <span>{config.author.name}</span>
+          <a href={withLocalePath(locale, '/about')}>{config.author.name}</a>
         </div>
         <span class='bp-meta-dot'>·</span>
         <div class='flex flex-wrap items-center gap-1.5'>
           <CalendarIcon />
           <FormattedDate date={pubDate} locale={dateLocaleMap[locale]} />
         </div>
+        {
+          updatedDate && updatedDate > pubDate && (
+            <span>{labels.updated} <FormattedDate date={updatedDate} locale={dateLocaleMap[locale]} /></span>
+          )
+        }
         {
           categories?.slice(0, 1).map((category) => (
             <>
@@ -184,6 +203,16 @@ const serializedBreadcrumbLd = JSON.stringify(breadcrumbLd).replace(/</g, '\\u00
     <script type='application/ld+json' set:html={serializedBreadcrumbLd} />
     <div class='article-content prose mx-auto'>
       <slot />
+      {related.length > 0 && (
+        <aside aria-label={labels.related}>
+          <h2>{labels.related}</h2>
+          <ul>
+            {related.map(({ post }) => (
+              <li><a href={withLocalePath(locale, `/blog/${post.slug}`)}>{post.data.title}</a></li>
+            ))}
+          </ul>
+        </aside>
+      )}
     </div>
     <script is:inline>
       const COPY_LABEL = 'Copiar';

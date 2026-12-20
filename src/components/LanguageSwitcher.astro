@@ -1,15 +1,30 @@
 ---
-import { locales, type Locale, withLocalePath } from '@i18n/config';
+import { locales, type Locale, stripLocaleFromPath, withLocalePath } from '@i18n/config';
+
+import { getTaxonomyByLocale } from '@utils/i18nContent';
 
 interface Props {
+  alternateUrls?: Partial<Record<Locale, string>>;
   locale: Locale;
   variant?: 'dropdown' | 'list';
   className?: string;
 }
 
-const { locale, variant = 'dropdown', className = '' } = Astro.props as Props;
+const { locale, alternateUrls, variant = 'dropdown', className = '' } = Astro.props as Props;
 const labels: Record<Locale, string> = { es: 'Español', en: 'English', pt: 'Português' };
-const currentPath = Astro.url.pathname;
+const currentPath = stripLocaleFromPath(Astro.url.pathname);
+const [section, slug] = currentPath.split('/').filter(Boolean);
+const paths = await Promise.all(locales.map(async (lang) => {
+  if (alternateUrls) {
+    const url = alternateUrls[lang];
+    return url ? new URL(url).pathname : withLocalePath(lang, '/blog');
+  }
+  if (slug && (section === 'tags' || section === 'categories')) {
+    const terms = await getTaxonomyByLocale(lang, section);
+    if (!terms.some(term => term.slug === slug)) return withLocalePath(lang, section);
+  }
+  return withLocalePath(lang, currentPath);
+}));
 ---
 
 {
@@ -18,10 +33,10 @@ const currentPath = Astro.url.pathname;
       <p class='nd-lang-label'>Idioma</p>
       <ul class='pb-2' aria-label='Language options'>
         {
-          locales.map((lang) => (
+          locales.map((lang, index) => (
             <li>
               <a
-                href={withLocalePath(lang, currentPath)}
+                href={paths[index]}
                 data-lang={lang}
                 class={`nd-lang-list-item ${lang === locale ? 'nd-lang-active' : ''}`}
               >
@@ -62,10 +77,10 @@ const currentPath = Astro.url.pathname;
           aria-label='Language options'
         >
           {
-            locales.map((lang) => (
+            locales.map((lang, index) => (
               <li>
                 <a
-                  href={withLocalePath(lang, currentPath)}
+                  href={paths[index]}
                   data-lang={lang}
                   class={`nd-lang-dropdown-item ${lang === locale ? 'nd-lang-active' : ''}`}
                 >

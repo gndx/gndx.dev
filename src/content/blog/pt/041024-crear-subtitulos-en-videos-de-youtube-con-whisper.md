@@ -8,7 +8,7 @@ categories:
 authors:
   - 'gndx'
 tags:
-  - 'píton'
+  - 'python'
   - 'roteiros'
   - 'YouTube'
 ---

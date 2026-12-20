@@ -1,8 +1,8 @@
 ---
-title: "Instalar NVM en Ubuntu 20.04"
-description: "Instala NVM en Ubuntu 20.04 o WSL2, configura Node.js 24 LTS y cambia de versión sin tocar la instalación del sistema."
+title: "Cómo instalar NVM en Ubuntu y cambiar de versión de Node.js"
+description: "Instala NVM en Ubuntu o WSL2, verifica que tu terminal lo reconoce y usa .nvmrc para elegir la versión de Node.js de cada proyecto."
+updatedDate: '2026-12-19'
 pubDate: "2021-10-14T02:33:37.383Z"
-updatedDate: '2026-12-08'
 tags: [ubuntu, javascript, recursos]
 heroImage: "/blog-placeholder.jpg"
 ---
@@ -11,12 +11,12 @@ Si dos proyectos necesitan versiones distintas de Node.js, no tienes que reinsta
 
 > Ubuntu 20.04 dejó de recibir mantenimiento de seguridad estándar en mayo de 2025. Para una instalación nueva, usa una versión LTS de Ubuntu que siga recibiendo soporte. Si necesitas quedarte en 20.04, revisa las [opciones de mantenimiento extendido de Canonical](https://ubuntu.com/20-04).
 
-### Instalar NVM en Ubuntu 20.04
+## Instalar NVM en Ubuntu 20.04
 
 Si no tienes `curl`, instálalo primero con `sudo apt update && sudo apt install curl`. Después ejecuta el [instalador oficial de NVM](https://github.com/nvm-sh/nvm#installing-and-updating):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 ```
 
 Cierra y vuelve a abrir la terminal. Comprueba que se cargó NVM:
@@ -28,7 +28,7 @@ nvm --version
 
 Si `command -v nvm` no muestra nada, carga el archivo de configuración donde el instalador agregó NVM: `source ~/.bashrc` en Bash o `source ~/.zshrc` en Zsh. Vuelve a comprobarlo. Usa `command -v` en lugar de `which`: NVM es una función de la terminal.
 
-### Instalar Node.js 24 LTS
+## Instalar Node.js 24 LTS
 
 Voy a usar [Node.js 24 LTS](https://nodejs.org/en/about/previous-releases) como ejemplo. Si tu proyecto ya indica otra versión, instala la que te pide. Comprueba Node.js y npm por separado:
 
@@ -40,7 +40,7 @@ node --version
 npm --version
 ```
 
-### Cambiar entre versiones de Node.js
+## Cambiar entre versiones de Node.js
 
 Si otro proyecto necesita Node.js 22, instálalo una vez y cambia de versión cuando lo necesites. Con `nvm ls` ves cuáles tienes instaladas:
 
@@ -52,3 +52,15 @@ nvm use 24
 ```
 
 Si ya no necesitas Node.js 22, cámbiate a otra versión y ejecuta `nvm uninstall 22`.
+
+## Usar la versión del proyecto con .nvmrc
+
+Si el repositorio incluye `.nvmrc`, abre la terminal en la raíz del proyecto. NVM leerá la versión indicada en ese archivo.
+
+```bash
+nvm install
+nvm use
+node -v
+```
+
+¿Usas Windows 11? Empieza por [instalar Ubuntu con WSL2](/blog/instalar-wsl2-en-windows-11/).

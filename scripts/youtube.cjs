@@ -1,16 +1,24 @@
 const fs = require('fs/promises');
 const path = require('path');
-const { google } = require('googleapis');
-require('dotenv').config();
+if (require('node:fs').existsSync('.env')) process.loadEnvFile();
 
 const API_KEY = process.env.API_KEY;
-const CHANNEL_ID = process.env.CHANNEL_ID;
-const youtube = google.youtube('v3');
+const CHANNEL_ID = process.env.CHANNEL_ID || 'UCw05fUBPwmpu-ehXFMqfdMw';
+
+async function request(resource, params) {
+  const url = new URL(resource, 'https://www.googleapis.com/youtube/v3/');
+  url.search = new URLSearchParams(params);
+  const response = await fetch(url, {
+    headers: { 'X-Goog-Api-Key': API_KEY },
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) throw new Error(`YouTube HTTP ${response.status}`);
+  return response.json();
+}
 
 const outputPath = path.join(__dirname, '..', 'src', 'config', 'youtube.json');
 
 const searchParams = {
-  key: API_KEY,
   channelId: CHANNEL_ID,
   order: 'date',
   part: 'snippet',
@@ -36,8 +44,8 @@ function parseDuration(duration) {
   return hours * 3600 + minutes * 60 + seconds;
 }
 
-async function fetchLatestVideos() {
-  const { data: searchData } = await youtube.search.list(searchParams);
+async function fetchLatestVideos(load = request) {
+  const searchData = await load('search', searchParams);
   const items = searchData.items ?? [];
 
   const videoIds = items.map((item) => item.id?.videoId).filter(Boolean);
@@ -46,8 +54,7 @@ async function fetchLatestVideos() {
     return [];
   }
 
-  const { data: videoData } = await youtube.videos.list({
-    key: API_KEY,
+  const videoData = await load('videos', {
     part: 'snippet,contentDetails',
     id: videoIds.join(','),
   });
@@ -56,6 +63,7 @@ async function fetchLatestVideos() {
 
   return videos
     .filter((video) => {
+      if (!video.id || !video.snippet?.title) return false;
       const liveStatus = video.snippet?.liveBroadcastContent;
       if (liveStatus && liveStatus !== 'none') {
         return false;
@@ -79,13 +87,14 @@ async function fetchLatestVideos() {
 }
 
 async function main() {
-  if (!API_KEY || !CHANNEL_ID) {
-    console.warn('API_KEY o CHANNEL_ID no definidos, se usará youtube.json existente.');
+  if (!API_KEY) {
+    console.warn('API_KEY no definida, se usará youtube.json existente.');
     return;
   }
 
   try {
     const videos = await fetchLatestVideos();
+    if (!videos.length) throw new Error('Sin videos válidos');
     await fs.writeFile(outputPath, JSON.stringify(videos, null, 2));
     console.log('Los datos se han guardado en youtube.json');
   } catch (error) {
@@ -100,4 +109,5 @@ async function main() {
   }
 }
 
-main();
+if (require.main === module) main();
+module.exports = { fetchLatestVideos };

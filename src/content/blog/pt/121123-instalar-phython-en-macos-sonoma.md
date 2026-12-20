@@ -4,13 +4,13 @@ description: 'Aprenda como instalar Python com Pyenv usando Brew no macOS Sonoma
 pubDate: '2023-11-12T22:43:17.223Z'
 heroImage: 'https://s3.amazonaws.com/gndx.dev/instalar-python-macos-sonoma.png'
 categories:
-  - 'píton'
+  - 'python'
 authors:
   - 'gndx'
 tags:
-  - 'píton'
+  - 'python'
   - 'pyenv'
-  - 'cerveja caseira'
+  - 'homebrew'
 ---
 
 ## Pronto para impulsionar seu ambiente de desenvolvimento no macOS Sonoma?

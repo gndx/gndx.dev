@@ -2,6 +2,10 @@ import { initWasm, Resvg } from '@resvg/resvg-wasm';
 // @ts-expect-error – WASM module, handled by @cloudflare/vite-plugin
 import resvgWasm from '@resvg/resvg-wasm/index_bg.wasm';
 
+import fontUrl from '../assets/atkinson-bold.ttf?inline';
+
+// Resvg in Workers has no system fonts. Embed the TrueType version of public/fonts/atkinson-bold.woff.
+const font = Uint8Array.from(atob(fontUrl.split(',')[1]), char => char.charCodeAt(0));
 const WIDTH = 1200;
 const HEIGHT = 630;
 const TITLE_MAX_CHARS_PER_LINE = 32;
@@ -83,11 +87,11 @@ export const generateBlogOgSvg = (title: string): string => {
   <rect x="0" y="0" width="${WIDTH}" height="${HEIGHT}" fill="url(#grid)" />
   <rect x="0" y="0" width="${WIDTH}" height="${HEIGHT}" fill="#00000066" />
 
-  <text x="600" fill="#f8fafc" font-size="${TITLE_FONT_SIZE}" font-weight="700" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.05">
+  <text x="600" fill="#f8fafc" font-size="${TITLE_FONT_SIZE}" font-weight="700" font-family="Atkinson Hyperlegible" letter-spacing="0.05">
     ${titleTspans}
   </text>
 
-  <text x="600" y="${subtitleY}" fill="#e2e8f0" font-size="34" font-family="Arial, Helvetica, sans-serif" font-weight="300" text-anchor="middle">
+  <text x="600" y="${subtitleY}" fill="#e2e8f0" font-size="34" font-family="Atkinson Hyperlegible" font-weight="300" text-anchor="middle">
     Oscar Barajas @gndx
   </text>
 </svg>`;
@@ -101,6 +105,15 @@ export const generateBlogOgPng = async (title: string): Promise<Uint8Array> => {
     wasmInitialized = true;
   }
   const svg = generateBlogOgSvg(title);
-  const resvg = new Resvg(svg);
-  return resvg.render().asPng();
+  const resvg = new Resvg(svg, { font: { fontBuffers: [font] } });
+  try {
+    const image = resvg.render();
+    try {
+      return image.asPng();
+    } finally {
+      image.free();
+    }
+  } finally {
+    resvg.free();
+  }
 };

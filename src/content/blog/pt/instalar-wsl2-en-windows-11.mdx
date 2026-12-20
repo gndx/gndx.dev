@@ -1,6 +1,7 @@
 ---
-title: 'Instale WSL2 no Windows 11'
-description: 'Como instalar o subsistema Windows Linux (WSL 2) no Windows 11'
+title: "Como instalar o WSL2 no Windows 11 com Ubuntu"
+description: "Instale o Ubuntu pelo PowerShell com wsl --install, confira a versão do WSL e resolva um download travado em 0%."
+updatedDate: '2026-12-19'
 pubDate: '2021-10-12T03:26:17.542Z'
 tags:
   - 'Windows'
@@ -9,58 +10,33 @@ tags:
 heroImage: '/blog-placeholder.jpg'
 ---
 
+Para instalar o WSL2 no Windows 11, abra o **PowerShell como administrador**, execute `wsl --install` e reinicie o computador. Uma instalação nova já inclui o Ubuntu.
 
-**Windows SubSystem Linux**, mais conhecido como WSL ou WSL2, é uma ferramenta que permite que usuários do **Windows 10** e **Windows 11** executem distribuições GNU/Linux sem precisar instalar software adicional de terceiros ou alterar sistemas operacionais. Atualmente suporta distribuições GNU/Linux como Ubuntu, Debian, Fedora, Suse, entre outras que você encontra na loja de aplicativos.
+## Instalar o Ubuntu pelo PowerShell
 
-![gndx instala wsl2 no Windows 11](https://arepa.s3.amazonaws.com/instalar-wsl2-windows-11.png)
-
-A versão mais recente do **Windows SubSystem Linux** é conhecida como WSL2. Entre as principais funcionalidades que WSL2 nos oferece estão:
-
-- Integração entre Windows - GNU/Linux
-- Início rápido da instância
-- VM gerenciada
-- Kernel GNU/Linux completo
-- Compatibilidade de sistema operacional
-
-**WSL2** permite que os desenvolvedores executem um ambiente GNU/Linux com a maioria de seus aplicativos, utilitários e acesso à linha de comando. Parte fundamental para trabalhar com nossos projetos escritos em JavaScript.
-
-### Como instalar WSL2 no Windows 11
-
-Com o recente lançamento do Windows 11, devemos configurar nosso ambiente de trabalho, tanto no meu uso pessoal quanto no meu dia a dia como Desenvolvedor Frontend, preciso ter um ambiente de trabalho otimizado para trabalhar com JavaScript, executar programas do terminal, entre outras tarefas importantes.
-
-A primeira coisa que precisamos fazer é iniciar o aplicativo "**Windows Terminal**" que é instalado por padrão no Windows 11. (_Anteriormente, no Windows 10, tínhamos que instalá-lo na loja de aplicativos._).
-
-1. Execute o **Terminal do Windows** como administrador.
-2. Execute o comando:
-
-```bash
+```powershell
 wsl --install
 ```
 
-![instalar wsl2 no Windows 11](https://arepa.s3.amazonaws.com/windows-terminal-gndx-instalar-wsl2.png)
+Após reiniciar, abra o Ubuntu pelo menu Iniciar. Crie seu usuário do Linux e digite a senha duas vezes. O terminal oculta os caracteres enquanto você digita.
 
-Siga as instruções na tela e aguarde a conclusão da instalação.
+![Ubuntu no Windows Terminal](https://arepa.s3.amazonaws.com/windows-terminal-ubuntu-windows-11.png)
 
-3. Instale uma distribuição GNU/Linux daquelas disponíveis na loja de aplicativos da Microsoft.
+## Como verificar a versão do WSL
 
-Distribuições que recomendo usar:
+PowerShell:
 
-- [Ubuntu 20.04 LTS](https://www.microsoft.com/store/apps/9N9TNGVNDL3Q)
-- [Debian GNU/Linux](https://www.microsoft.com/store/apps/9MSVKQC78PK6)
+```powershell
+wsl --list --verbose
+```
 
-Na minha configuração eu uso "**Ubuntu 20.04 LTS**" instalado em "[Microsoft Store](https://www.microsoft.com/es-co/store/apps/windows)". (_Você pode instalar a versão GNU/Linux de sua escolha._)
+Procure o Ubuntu na lista. Se a coluna `VERSION` mostrar `2`, está pronto. Se mostrar `1`, faça um backup dos arquivos e execute `wsl --set-version Ubuntu 2` com o nome exato da distribuição.
 
-![instale o Ubuntu 20.04 no Windows 11](https://arepa.s3.amazonaws.com/instalar-ubuntu-windows-11.png)
+## Se aparecer a ajuda ou o download travar em 0%
 
-4. Depois de instalado, é necessário reiniciar nosso computador para iniciar a instalação do Ubuntu e configurar nosso usuário.
+- Se aparecer a ajuda, liste as distribuições com `wsl --list --online` e escolha uma com `wsl --install -d Ubuntu`.
+- Se o download travar, tente `wsl --install --web-download -d Ubuntu`.
 
-5. Execute o aplicativo Ubuntu, será aberto um terminal no qual seguiremos as instruções e atribuiremos um nome de usuário e senha.
+Para trabalhar com JavaScript, abra o Ubuntu e veja como [instalar NVM e Node.js](/pt/blog/instalar-nvm-en-ubuntu-20-04/).
 
-6. Assim que este processo for concluído, você poderá executar o Ubuntu a partir do Terminal Windows.
-
-![insira a descrição da imagem aqui](https://arepa.s3.amazonaws.com/windows-terminal-ubuntu-windows-11.png)
-
-O Windows 11 nos permite trabalhar com muito mais facilidade, com instalação e configuração mais amigáveis ​​com **Windows SubSystem Linux** e ter um ambiente de desenvolvimento poderoso para trabalhar em nossos aplicativos.
-
-Para finalizar, convido você a instalar meu "[Tema personalizado para ZSH](https://gndx.dev/blog/tema-oh-my-zsh-gndx)" e os plug-ins que utilizo.
-
+[Microsoft Learn · WSL](https://learn.microsoft.com/pt-br/windows/wsl/install)

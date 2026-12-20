@@ -6,13 +6,13 @@ heroImage: 'https://s3.us-east-1.amazonaws.com/gndx.dev/eliminar-carpeta-node-mo
 categories:
   - 'GitHub'
   - 'JavaScript'
-  - 'nó'
+  - 'node'
 authors:
   - 'gndx'
 tags:
   - 'GitHub'
   - 'javascript'
-  - 'nó'
+  - 'node'
 ---
 
 
