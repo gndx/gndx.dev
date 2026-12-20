@@ -1,16 +1,28 @@
 ---
 import config from '@config/config.json';
 
+import { type Locale, withLocalePath } from '@i18n/config';
+import { getUi } from '@i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = getUi(locale);
 const year = new Date().getFullYear();
 ---
 
 <footer class='mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8'>
   <div class='nd-footer-inner'>
+    <nav class="mb-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm" aria-label={config.site.name}>
+      <a class="nd-footer-link" href={withLocalePath(locale, '/blog')}>{copy.labels.blog}</a>
+      <a class="nd-footer-link" href={withLocalePath(locale, '/categories')}>{copy.labels.categories}</a>
+      <a class="nd-footer-link" href={withLocalePath(locale, '/mentoria')}>{copy.nav.mentoring}</a>
+      <a class="nd-footer-link" href={withLocalePath(locale, '/mediakit')}>Media kit</a>
+    </nav>
     <p class='nd-footer-text'>
       &copy; {year}. {config.site.title} - All rights REVERSED
       <span class='nd-footer-sub'>
         Made with ♥ in Medellín Colombia, by
-        <a href='#' class='nd-footer-link'>GNDX</a>
+        <a href={withLocalePath(locale, '/about')} class='nd-footer-link'>GNDX</a>
       </span>
     </p>
   </div>

@@ -13,12 +13,20 @@ if (!isLocale(locale)) return Astro.redirect('/');
 const content = {
   es: { title: 'Media Kit', seoTitle: 'Media Kit de Oscar Barajas | GNDX', body: 'Informacion publica para colaboraciones y patrocinios de contenido.' },
   en: { title: 'Media Kit', seoTitle: 'Oscar Barajas Media Kit | GNDX', body: 'Public information for collaborations and sponsored content.' },
-  pt: { title: 'Media Kit', seoTitle: 'Media Kit do Oscar Barajas | GNDX', body: 'Informacoes publicas para colaboracoes e conteudo patrocinado.' }
+  pt: { title: 'Media Kit', seoTitle: 'Media Kit do Oscar Barajas | GNDX', body: 'Informações para colaborações e conteúdo patrocinado com Oscar Barajas.' }
 }[locale];
 ---
 
 <Base locale={locale} meta_title={content.seoTitle} description={content.body}>
   <Page title={content.title}>
     <p>{content.body}</p>
+    <p>{locale === 'en'
+      ? 'I create educational content about software development and AI. For a sponsorship proposal, include your product, the audience you want to reach, the format and the proposed dates.'
+      : 'Crio conteúdo educativo sobre desenvolvimento de software e IA. Na proposta de patrocínio, inclua o produto, o público que pretende alcançar, o formato e as datas previstas.'}</p>
+    <ul>
+      <li><a href="https://beacons.ai/gndx/mediakit">{locale === 'en' ? 'Audience statistics' : 'Estatísticas do público'}</a></li>
+      <li><a href="/mediakit/">{locale === 'en' ? 'Sponsorship guidelines in Spanish' : 'Condições de patrocínio em espanhol'}</a></li>
+      <li><a href="mailto:oscar+sponsors@gndx.dev">oscar+sponsors@gndx.dev</a></li>
+    </ul>
   </Page>
 </Base>

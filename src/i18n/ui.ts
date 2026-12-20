@@ -2,11 +2,11 @@ import type { Locale } from './config';
 
 export const ui = {
   es: {
-    nav: { home: 'Inicio', about: 'Acerca', stack: 'Stack', courses: 'Cursos', mentoring: 'Mentoria' },
+    nav: { home: 'Inicio', about: 'Acerca', stack: 'Stack', courses: 'Cursos', mentoring: 'Mentoría' },
     labels: {
       blog: 'Blog',
       tags: 'Tags',
-      categories: 'Categorias',
+      categories: 'Categorías',
       viewAll: 'Ver todos',
       scheduleSession: 'Agendar una sesion',
       tagPrefix: 'Tag',

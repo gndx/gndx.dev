@@ -128,3 +128,23 @@ test('Permanent redirects point to existing destinations without chains', () => 
     else assert.ok(read(to.slice(1)).length);
   }
 });
+
+test('Every article is linked from its local blog archive and topic navigation is crawlable', () => {
+  for (const lang of locales) {
+    const prefix = lang === 'es' ? '' : lang + '/';
+    const links = file => new Set([...elements(parse(read(prefix + file)))]
+      .filter(node => node.tagName === 'a')
+      .map(node => node.attrs.find(a => a.name === 'href')?.value));
+    const home = links('index.html');
+    for (const section of ['blog', 'categories', 'mentoria', 'mediakit']) {
+      assert.ok(home.has('/' + prefix + section + '/'), lang + ' ' + section);
+    }
+    const archive = links('blog/index.html');
+    for (const post of posts.filter(post => post.locale === lang)) {
+      assert.ok(archive.has(post.url), post.url);
+    }
+    const javascript = links('categories/javascript/index.html');
+    assert.ok(javascript.has('/' + prefix + 'blog/entendiendo-map-en-javascript/'));
+    assert.ok(javascript.has('/' + prefix + 'blog/como-aprender-a-programar/'));
+  }
+});

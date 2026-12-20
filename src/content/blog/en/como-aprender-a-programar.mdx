@@ -1,6 +1,8 @@
 ---
-title: 'How to start PROGRAMMING?'
-description: 'At first it can be overwhelming, especially because you will find a lot of information on the internet, resources, books, courses, videos, among many other information, but with clear objectives, simple planning where you dedicate time and practice, you will be able to understand the programming'
+title: "How to start programming with JavaScript"
+description: "Write your first program in a browser. Learn variables, functions and conditions by building a small budget checker."
+updatedDate: '2026-12-20'
+categories: ['JavaScript', 'education']
 pubDate: '2022-02-08'
 heroImage: '/blog-placeholder.jpg'
 tags:
@@ -9,22 +11,47 @@ tags:
   - 'youtube'
 ---
 
+Start with a question you can answer on paper. If you have 50,000 pesos and spend 18,000 on lunch and 6,000 on transport, how much is left?
 
-## Do you want to start programming?
+## Your first browser program
 
-Many times taking the first step can be difficult and complicated, that is why I propose a series of tips so that you can start programming. The first thing you should keep in mind is that programming is a whole science, a series of methodologies and understandings about the world of computing.
+Open a new tab, open the developer tools and select the console. Type these lines one at a time. Each `const` gives a value a name.
 
-At first it can be overwhelming, especially because you will find a lot of information on the internet, resources, books, courses, videos, among many other information, but with clear objectives, simple planning where you dedicate time and practice, you will be able to understand the programming and achieve your objectives whether by changing careers or starting a new one.
+```js
+const budget = 50000;
+const lunch = 18000;
+const transport = 6000;
+console.log(budget - lunch - transport); // 26000
+```
 
-I leave you my video where you will find all the information that will guide you to achieve your goal, being a programmer.
+## Turn the calculation into a function
 
-<div className="video-wrapper">
-  <iframe
+Tomorrow’s lunch might cost more. A function lets you repeat the calculation with different numbers. Try predicting the result before running each call.
+
+```js
+function remaining(total, food, ride) {
+  return total - food - ride;
+}
+
+console.log(remaining(50000, 18000, 6000)); // 26000
+console.log(remaining(24000, 18000, 6000)); // 0
+console.log(remaining(20000, 18000, 6000)); // -4000
+```
+
+## A challenge to try
+
+Store the result in a variable named `balance`. Use `if (balance < 0)` to display a warning when you go over budget. Try the three cases above. If you get a warning at zero, check the difference between `<` and `<=`.
+
+When you are ready to work with a list of expenses, learn to [transform arrays with map()](/en/blog/entendiendo-map-en-javascript/).
+
+## My tips for beginners (video in Spanish)
+
+<div class="video-wrapper">
+  <iframe loading="lazy"
     src="https://www.youtube.com/embed/1YNaa-ySD-4"
-    title="YouTube video player"
+    title="Getting started with programming (Spanish)"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowfullscreen
   ></iframe>
 </div>
-

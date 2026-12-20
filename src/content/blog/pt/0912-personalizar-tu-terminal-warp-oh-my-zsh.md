@@ -10,7 +10,7 @@ authors:
 tags:
   - 'warp'
   - 'terminal'
-  - 'oh meuzsh'
+  - 'ohmyzsh'
 ---
 
 

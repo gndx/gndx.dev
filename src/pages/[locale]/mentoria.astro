@@ -14,14 +14,27 @@ const copy = getUi(locale);
 
 const content = {
   es: { title: 'Mentoria', seoTitle: 'Mentorías para desarrolladores | GNDX', body: 'Sesiones 1:1 para acelerar tu crecimiento profesional en tecnologia.' },
-  en: { title: 'Mentoring', seoTitle: 'Software Development Mentoring | GNDX', body: '1:1 sessions to accelerate your professional growth in technology.' },
-  pt: { title: 'Mentoria', seoTitle: 'Mentoria para desenvolvedores | GNDX', body: 'Sessoes 1:1 para acelerar seu crescimento profissional em tecnologia.' }
+  en: { title: 'Mentoring', seoTitle: 'Software Development Mentoring | GNDX', body: 'One-on-one mentoring with Oscar Barajas to work through software development challenges and plan your next career step.' },
+  pt: { title: 'Mentoria', seoTitle: 'Mentoria para desenvolvedores | GNDX', body: 'Mentoria individual com Oscar Barajas para discutir desafios técnicos e planejar os próximos passos da sua carreira.' }
 }[locale];
 ---
 
 <Base locale={locale} meta_title={content.seoTitle} description={content.body}>
   <Page title={content.title}>
     <p>{content.body}</p>
+    {locale === 'en' ? (
+      <>
+        <h2>How to prepare for your session</h2>
+        <p>Pick one decision you need to make. For example, which project should you add to your portfolio, or where are you getting stuck in a JavaScript application?</p>
+        <p>Bring a short description of your goal, what you have tried and a small example without private code or credentials. Leave time to write down your next step and how you will know it worked.</p>
+      </>
+    ) : (
+      <>
+        <h2>Como se preparar para a sessão</h2>
+        <p>Escolha uma decisão concreta. Qual projeto incluir no portfólio? Em que parte de uma aplicação JavaScript você está travando?</p>
+        <p>Traga seu objetivo, o que já tentou e um exemplo pequeno sem código privado nem credenciais. Reserve alguns minutos para anotar o próximo passo e como avaliar o resultado.</p>
+      </>
+    )}
     <a
       href='https://mentor.gndx.dev/'
       class='inline-block rounded border border-indigo-600 px-12 mt-8 py-3 text-md font-medium text-indigo-600 hover:bg-indigo-600 hover:text-white focus:outline-none focus:ring active:bg-indigo-500'

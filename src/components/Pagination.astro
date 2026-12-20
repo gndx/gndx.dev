@@ -4,7 +4,7 @@ import PrevIcon from '@icons/PrevIcon.astro';
 
 const { length, currentPage, firstUrl, prevUrl, nextUrl } = Astro.props;
 
-const getPageHref = (pageNumber: number) => `${firstUrl}${pageNumber === 1 ? '' : pageNumber}`;
+const getPageHref = (pageNumber: number) => `${firstUrl}${pageNumber === 1 ? '' : pageNumber + '/'}`;
 
 const getVisiblePages = (totalPages: number, current: number) => {
   if (totalPages <= 7) return Array.from({ length: totalPages }, (_, index) => index + 1);
@@ -28,7 +28,7 @@ const visiblePages = getVisiblePages(length, currentPage);
     {
       prevUrl ? (
         <li>
-          <a href={prevUrl} class='nd-page-btn nd-page-arrow' aria-label='Previous page'>
+          <a href={prevUrl.replace(/\/?$/, '/')} class='nd-page-btn nd-page-arrow' aria-label='Previous page'>
             <PrevIcon />
           </a>
         </li>
@@ -54,7 +54,7 @@ const visiblePages = getVisiblePages(length, currentPage);
     {
       nextUrl ? (
         <li>
-          <a href={nextUrl} class='nd-page-btn nd-page-arrow' aria-label='Next page'>
+          <a href={nextUrl.replace(/\/?$/, '/')} class='nd-page-btn nd-page-arrow' aria-label='Next page'>
             <NextIcon />
           </a>
         </li>

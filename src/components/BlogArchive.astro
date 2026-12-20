@@ -1,0 +1,26 @@
+---
+import { type Locale, withLocalePath } from '@i18n/config';
+import { getPostsByLocale } from '@utils/i18nContent';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const posts = await getPostsByLocale(locale);
+const years = [...new Set(posts.map(post => post.data.pubDate.getUTCFullYear()))];
+const heading = { es: 'Archivo por año', en: 'Browse by year', pt: 'Arquivo por ano' }[locale];
+---
+<section class="mt-12" aria-labelledby="archive-title">
+  <h2 id="archive-title" class="mb-4 text-xl font-bold">{heading}</h2>
+  {years.map(year => {
+    const entries = posts.filter(post => post.data.pubDate.getUTCFullYear() === year);
+    return (
+      <details class="border-t border-[var(--nd-border)]">
+        <summary class="cursor-pointer py-3 font-medium">{year} ({entries.length})</summary>
+        <ul class="mb-5 grid gap-x-8 gap-y-3 md:grid-cols-2">
+          {entries.map(post => (
+            <li><a class="hover:underline" href={withLocalePath(locale, `/blog/${post.slug}`)}>{post.data.title}</a></li>
+          ))}
+        </ul>
+      </details>
+    );
+  })}
+</section>

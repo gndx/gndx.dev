@@ -1,4 +1,5 @@
 ---
+import BlogArchive from '@components/BlogArchive.astro';
 import Base from "@layouts/Base.astro";
 import Posts from "@layouts/Posts.astro";
 import Pagination from "@components/Pagination.astro";
@@ -40,4 +41,5 @@ const pageDescription = page.currentPage === 1
     nextUrl={page.url.next}
     lastUrl={`/blog/${page.lastPage}`}
   />
+  {page.currentPage === 1 && <BlogArchive locale="es" />}
 </Base>

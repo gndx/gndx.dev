@@ -280,7 +280,7 @@ const serializedWebsiteLd = JSON.stringify(websiteLd).replace(/</g, '\\u003c');
       <slot />
     </main>
     {!blogpost && <FeaturedVideos />}
-    <Footer />
+    <Footer locale={locale} />
     <script>
       // This is a hack to get vite-plugin-pwa to generate a sw.js file.
       // Do not remove this script tag.

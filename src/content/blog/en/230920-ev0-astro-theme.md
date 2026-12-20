@@ -8,7 +8,7 @@ categories:
   - 'open source'
 tags:
   - 'open source'
-  - 'star'
+  - 'Astro'
   - 'blog'
   - 'portfolio'
 author: '["gndx"]'

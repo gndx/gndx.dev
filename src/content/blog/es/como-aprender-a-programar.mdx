@@ -1,23 +1,52 @@
 ---
-title: ¿Cómo empezar a PROGRAMAR?
-description: Al inicio puede ser abrumador, más porque encontrarás mucha informacion en internet, recursos, libros, cursos, videos, entre mucha otra informacion, pero con objetivos claros, una planeación sencilla donde dedicas tiempo y práctica, lograras entender la programación
+title: "Cómo aprender a programar desde cero con JavaScript"
+description: "Crea tu primer programa en el navegador, aprende a usar variables y funciones y prueba tu código con un ejercicio de presupuesto."
+updatedDate: '2026-12-20'
+categories: ['JavaScript', 'educacion']
 pubDate: "2022-02-08"
 heroImage: "/blog-placeholder.jpg"
 tags: ["gndx", "programador", "youtube"]
 ---
 
-## ¿Quieres empezar a programar?
+Si quieres aprender a programar, empieza con una pregunta que puedas responder a mano. Por ejemplo, si tienes 50.000 pesos y gastas 18.000 en el almuerzo y 6.000 en transporte, ¿cuánto te queda?
 
-Muchas veces dar el primer paso puede llegar a ser difícil y complicado, por eso te propongo una serie de consejos para que puedas empezar a programar, Lo primero que debes de tener en cuenta es que la programación es toda una ciencia, una serie de metodologías y entendimientos sobre el mundo de la computación.
+## Tu primer programa en el navegador
 
-Al inicio puede ser abrumador, más porque encontrarás mucha informacion en internet, recursos, libros, cursos, videos, entre mucha otra informacion, pero con objetivos claros, una planeación sencilla donde dedicas tiempo y práctica, lograras entender la programación y lograr tus objetivos ya sea cambiando de carera o iniciando una nueva.
+Abre una pestaña nueva, entra en las herramientas de desarrollo y elige la consola. Escribe estas líneas una por una. Cada `const` le da un nombre a un valor.
 
-Te dejo mi video donde encontraras toda la informacion que te guiara a lograr tu objetivo, ser un programador o programadora.
+```js
+const budget = 50000;
+const lunch = 18000;
+const transport = 6000;
+console.log(budget - lunch - transport); // 26000
+```
 
-<div className="video-wrapper">
-  <iframe
+## Convierte el cálculo en una función
+
+¿Qué cambia mañana? Tal vez el costo del almuerzo. Con una función puedes repetir el cálculo con otros números. Antes de ejecutar cada llamada, intenta predecir el resultado.
+
+```js
+function remaining(total, food, ride) {
+  return total - food - ride;
+}
+
+console.log(remaining(50000, 18000, 6000)); // 26000
+console.log(remaining(24000, 18000, 6000)); // 0
+console.log(remaining(20000, 18000, 6000)); // -4000
+```
+
+## Un reto para practicar
+
+Guarda el resultado en una variable llamada `balance`. Usa `if (balance < 0)` para mostrar un aviso cuando te pases del presupuesto. Prueba los tres casos anteriores. Si el aviso aparece cuando te quedan cero pesos, revisa la diferencia entre `<` y `<=`.
+
+Cuando quieras trabajar con una lista de gastos, aprende a [transformar arreglos con map()](/blog/entendiendo-map-en-javascript/).
+
+## Mis consejos para empezar
+
+<div class="video-wrapper">
+  <iframe loading="lazy"
     src="https://www.youtube.com/embed/1YNaa-ySD-4"
-    title="YouTube video player"
+    title="Cómo empezar a programar"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowfullscreen

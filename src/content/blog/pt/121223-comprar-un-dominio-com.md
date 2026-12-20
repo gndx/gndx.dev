@@ -8,7 +8,7 @@ categories:
 authors:
   - 'gndx'
 tags:
-  - 'nome barato'
+  - 'Namecheap'
   - 'domínios'
   - 'ofertas'
 ---

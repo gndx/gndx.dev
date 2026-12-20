@@ -110,11 +110,14 @@ const { surfaceColor, patternImage } = getPatternStyle(`${prefixLabel}-${term}-$
       {
         posts.map((post) => (
           <article class='tx-card group relative flex h-full flex-col'>
-            <a href={withLocalePath(locale, `/blog/${getPostSlug(post)}`)} class='absolute inset-0 z-10' aria-label={post.data.title}></a>
             <div class='tx-date'>
               <FormattedDate date={post.data.pubDate} locale={dateLocaleMap[locale]} />
             </div>
-            <h2 class='tx-post-title'>{post.data.title}</h2>
+            <h2 class='tx-post-title'>
+              <a href={withLocalePath(locale, `/blog/${getPostSlug(post)}`)} class="after:absolute after:inset-0">
+                {post.data.title}
+              </a>
+            </h2>
             <p class='tx-desc line-clamp-3'>{post.data.description}</p>
             <span class='tx-cta mt-auto'>
               {ctaByLocale[locale]}

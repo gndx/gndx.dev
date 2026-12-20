@@ -8,7 +8,7 @@ categories:
   - 'código aberto'
 tags:
   - 'código aberto'
-  - 'estrela'
+  - 'Astro'
   - 'blog'
   - 'portfólio'
 author: '["gndx"]'
