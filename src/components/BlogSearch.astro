@@ -9,6 +9,9 @@ interface Props {
 const { locale } = Astro.props;
 const copy = {
   es: {
+    topics: 'Temas sugeridos',
+    clear: 'Borrar búsqueda',
+    count: 'Resultados',
     title: 'Buscar artículos',
     placeholder: 'Escribe una palabra o tema',
     close: 'Cerrar búsqueda',
@@ -17,6 +20,9 @@ const copy = {
     error: 'No se pudo cargar la búsqueda. Vuelve a abrirla para reintentar.'
   },
   en: {
+    topics: 'Suggested topics',
+    clear: 'Clear search',
+    count: 'Results',
     title: 'Search articles',
     placeholder: 'Enter a keyword or topic',
     close: 'Close search',
@@ -25,6 +31,9 @@ const copy = {
     error: 'Search could not load. Reopen it to try again.'
   },
   pt: {
+    topics: 'Temas sugeridos',
+    clear: 'Limpar busca',
+    count: 'Resultados',
     title: 'Buscar artigos',
     placeholder: 'Digite uma palavra ou tema',
     close: 'Fechar busca',
@@ -35,31 +44,41 @@ const copy = {
 }[locale];
 ---
 
-<blog-search data-locale={locale} data-loading={copy.loading} data-empty={copy.empty} data-error={copy.error}>
-  <button class='search-button' type='button' aria-label={copy.title} title={copy.title} aria-haspopup='dialog' aria-controls='blog-search-dialog'>
+<blog-search data-locale={locale} data-loading={copy.loading} data-empty={copy.empty} data-error={copy.error} data-count={copy.count}>
+  <button class='trigger' type='button' aria-keyshortcuts='Meta+k Control+k' aria-label={copy.title} title={copy.title} aria-haspopup='dialog' aria-controls='blog-search-dialog'>
     <svg aria-hidden='true' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'>
       <circle cx='10.5' cy='10.5' r='6.5' />
       <path d='m16 16 4 4' />
     </svg>
   </button>
 
-  <dialog id='blog-search-dialog' aria-labelledby='blog-search-title'>
-    <div class='search-panel'>
-      <div class='search-heading'>
-        <h2 id='blog-search-title'>{copy.title}</h2>
-        <form method='dialog'>
-          <button class='search-button' type='submit' aria-label={copy.close}><CloseIcon /></button>
-        </form>
+  <dialog id="blog-search-dialog" aria-labelledby="blog-search-title">
+    <div class="search-panel">
+      <div class="search-heading">
+        <h2 id="blog-search-title">{copy.title}</h2>
+        <button class="close" type="button" aria-label={copy.close}><CloseIcon /></button>
       </div>
-      <input type='search' aria-labelledby='blog-search-title' placeholder={copy.placeholder} autocomplete='off' autofocus />
-      <p role='status'></p>
-      <ul></ul>
+      <div class="field">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="10.5" cy="10.5" r="7" />
+          <path d="m16 16 5 5" />
+        </svg>
+        <input type="search" aria-labelledby="blog-search-title" placeholder={copy.placeholder} autocomplete="off" autofocus enterkeyhint="search" aria-controls="search-results" />
+        <button class="clear" type="button" aria-label={copy.clear} hidden><CloseIcon /></button>
+      </div>
+      <p role="status" aria-live="polite"></p>
+    </div>
+    <ul id="search-results"></ul>
+    <div class="topics">
+      <h3>{copy.topics}</h3>
+      {['JavaScript', 'React', 'Astro', 'Node.js', 'Git', 'OpenClaw'].map(topic => <button type="button">{topic}</button>)}
     </div>
   </dialog>
 </blog-search>
 
 <style>
-  .search-button {
+  blog-search { display: block; }
+  .trigger {
     display: grid;
     place-items: center;
     width: 32px;
@@ -70,85 +89,91 @@ const copy = {
     cursor: pointer;
   }
 
-  .search-button:hover {
+  .trigger:hover {
     color: var(--nd-text-display);
     border-color: var(--nd-text-disabled);
   }
 
-  dialog {
-    position: fixed;
-    inset: min(10vh, 5rem) 0 auto;
-    margin: 0 auto;
-    width: min(38rem, calc(100% - 2rem));
-    max-height: calc(100dvh - min(10vh, 5rem) - 1rem);
-    overflow-y: auto;
-    border: 1px solid var(--nd-border-visible);
-    border-radius: 12px;
-    background: var(--nd-surface-raised);
-    color: var(--nd-text-display);
-  }
-
-  dialog::backdrop {
-    background: rgb(0 0 0 / 65%);
-  }
-
-  .search-panel {
-    padding: 1rem;
-  }
-
-  .search-heading {
+  button { cursor: pointer; }
+  .field {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.75rem;
-  }
-
-  h2 {
-    font: 600 1.125rem var(--font-space-grotesk);
-  }
-
-  input {
-    width: 100%;
-    padding: 0.625rem 0.75rem;
-    border: 1px solid var(--nd-border-visible);
-    border-radius: 6px;
+    gap: .75rem;
+    color: var(--nd-text-secondary);
+    border-radius: 10px;
     background: var(--nd-surface);
-    font-size: 1rem;
+    border: 1px solid var(--nd-border-visible);
   }
-
-  input::placeholder {
-    color: var(--nd-text-secondary);
+  .field svg { width: 21px; flex: none; color: var(--nd-text-primary); }
+  .topics button:hover {
+    color: var(--nd-text-display);
+    border-color: var(--nd-text-secondary);
   }
-
-  :is(input, button, :global(.blog-search-result)):focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
+  dialog {
+    position: fixed;
+    inset: min(12dvh, 6rem) 0 auto;
+    margin: 0 auto;
+    width: min(42rem, calc(100% - 2rem));
+    max-height: 78dvh;
+    padding: 0;
+    border: 1px solid var(--nd-border-visible);
+    border-radius: 18px;
+    background: var(--nd-surface-raised);
+    color: var(--nd-text-display);
+    box-shadow: 0 24px 80px rgb(0 0 0 / 30%);
+    overflow: hidden;
   }
-
-  [role='status']:not(:empty) {
-    margin-top: 0.75rem;
-    color: var(--nd-text-secondary);
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: rgb(0 0 0 / 64%); backdrop-filter: blur(5px); }
+  .search-panel { padding: .9rem 1.25rem; }
+  .search-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: .55rem; }
+  h2 { font: 600 1.2rem var(--font-space-grotesk); }
+  .field { padding-left: .85rem; }
+  .field:focus-within { border-color: var(--nd-text-secondary); }
+  input { min-width: 0; flex: 1; height: 48px; outline: none; background: transparent; color: var(--nd-text-display); font-size: 1rem; }
+  input::-webkit-search-cancel-button { display: none; }
+  .close, .clear { width: 40px; height: 40px; color: var(--nd-text-secondary); border-radius: 10px; }
+  .close:not([hidden]), .clear:not([hidden]) { display: grid; place-items: center; }
+  .close:hover, .clear:hover { color: var(--nd-text-display); background: var(--nd-surface); }
+  button:focus-visible { outline: 2px solid var(--nd-text-primary); outline-offset: 2px; }
+  h3, [role='status']:not(:empty) { font-size: .875rem; color: var(--nd-text-secondary); }
+  [role='status']:not(:empty) { margin-top: .8rem; }
+  .topics { padding: 0 1.25rem 1.25rem; overflow: auto; }
+  .topics button {
+    border: 1px solid var(--nd-border-visible);
+    color: var(--nd-text-primary);
+    border-radius: 999px;
+    font-size: .875rem;
+    margin: .65rem .45rem 0 0;
+    padding: .45rem .85rem;
   }
-
-  ul:not(:empty) {
-    margin-top: 0.75rem;
-  }
-
+  ul { overflow-y: auto; overscroll-behavior: contain; }
+  ul:not(:empty) { padding: 0 .65rem .65rem; }
   ul :global(.blog-search-result) {
     display: grid;
-    gap: 0.25rem;
-    padding: 0.625rem 0.75rem;
-    border-radius: 6px;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: baseline;
+    gap: .25rem .75rem;
+    padding: .85rem;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
   }
-
-  ul :global(.blog-search-result:hover) {
-    background: var(--nd-surface);
-  }
-
+  ul :global(.blog-search-result:is(:hover,:focus-visible)) { background: var(--nd-surface); }
+  ul :global(.blog-search-result:focus-visible) { outline: 2px solid var(--nd-text-secondary); outline-offset: -2px; }
+  ul :global(small) { font: .72rem var(--font-space-mono); color: var(--nd-text-secondary); }
   ul :global(.blog-search-description) {
+    grid-column: 1 / -1;
     color: var(--nd-text-secondary);
-    font-size: 0.875rem;
+    font-size: .875rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  @media (max-width: 540px) {
+    dialog { top: 1rem; max-height: calc(100dvh - 2rem); }
+    .search-panel { padding: .65rem .9rem .9rem; }
+    .topics { padding: 0 .9rem .9rem; }
   }
 </style>
 
@@ -192,11 +217,17 @@ const copy = {
       const input = this.querySelector('input')!;
       const status = this.querySelector('p')!;
       const results = this.querySelector('ul')!;
+      const trigger = this.querySelector<HTMLButtonElement>('.trigger')!;
+      const clear = this.querySelector<HTMLButtonElement>('.clear')!;
+      const topics = this.querySelector<HTMLElement>('.topics')!;
       let posts: Awaited<ReturnType<typeof loadIndex>> | undefined;
 
       const render = () => {
         const query = normalize(input.value.trim());
+        clear.hidden = !input.value;
+        topics.hidden = !!query;
         results.replaceChildren();
+        results.scrollTop = 0;
         if (!posts) return;
 
         status.textContent = '';
@@ -213,7 +244,7 @@ const copy = {
           }))
           .sort((a, b) => b.score - a.score);
 
-        if (!matches.length) status.textContent = this.dataset.empty ?? '';
+        status.textContent = matches.length ? `${this.dataset.count}: ${matches.length}` : this.dataset.empty ?? '';
         for (const { post } of matches) {
           const item = document.createElement('li');
           const link = document.createElement('a');
@@ -228,14 +259,18 @@ const copy = {
           description.className = 'blog-search-description';
           description.textContent = post.description;
 
-          link.append(title, description);
+          const language = document.createElement('small');
+          language.textContent = post.locale.toUpperCase();
+          link.append(title, language, description);
           item.append(link);
           results.append(item);
         }
       };
 
-      this.querySelector('button')!.addEventListener('click', async () => {
+      trigger.addEventListener('click', async () => {
         dialog.showModal();
+        input.focus();
+        input.select();
         if (posts) return;
 
         status.textContent = this.dataset.loading ?? '';
@@ -247,11 +282,37 @@ const copy = {
         }
       });
 
+      this.querySelector('.close')!.addEventListener('click', () => dialog.close());
+      clear.addEventListener('click', () => {
+        input.value = '';
+        render();
+        input.focus();
+      });
+      topics.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+        input.value = button.textContent ?? '';
+        render();
+        input.focus();
+      }));
       input.addEventListener('input', render);
       dialog.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') return;
+        if (event.isComposing) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          dialog.close();
+          return;
+        }
+        if (event.key === 'Enter' && event.target === input) {
+          results.querySelector('a')?.click();
+          return;
+        }
+        if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+        const links = [...results.querySelectorAll('a')];
+        if (!links.length) return;
+        const current = links.indexOf(document.activeElement as HTMLAnchorElement);
+        if (current < 0 && event.target !== input) return;
         event.preventDefault();
-        dialog.close();
+        const next = current + (event.key === 'ArrowDown' ? 1 : -1);
+        (links[next] ?? input).focus();
       });
       dialog.addEventListener('click', (event) => {
         if (event.target === dialog) dialog.close();
@@ -260,4 +321,11 @@ const copy = {
   }
 
   customElements.define('blog-search', BlogSearch);
+  document.addEventListener('keydown', (event) => {
+    if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k' || event.altKey || event.shiftKey) return;
+    const trigger = document.querySelector<HTMLButtonElement>('blog-search .trigger');
+    if (!trigger) return;
+    event.preventDefault();
+    if (!document.querySelector('dialog[open]')) trigger.click();
+  });
 </script>

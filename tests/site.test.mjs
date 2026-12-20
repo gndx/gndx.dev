@@ -148,3 +148,23 @@ test('Every article is linked from its local blog archive and topic navigation i
     assert.ok(javascript.has('/' + prefix + 'blog/como-aprender-a-programar/'));
   }
 });
+
+test('Search has a single accessible header trigger on home, blog and article pages', () => {
+  for (const locale of locales) {
+    const home = locale === 'es' ? '/' : '/' + locale + '/';
+    const article = posts.find(post => post.locale === locale).url;
+    for (const path of [home, home + 'blog/', home + 'blog/2/', article]) {
+      const nodes = [...elements(parse(read(path.slice(1) + 'index.html')))];
+      const attr = (node, name) => node.attrs.find(a => a.name === name)?.value;
+      const search = nodes.filter(node => node.tagName === 'blog-search');
+      assert.equal(search.length, 1, path);
+      assert.equal(attr(search[0], 'data-locale'), locale);
+      const header = nodes.find(node => node.tagName === 'header');
+      assert.ok(header && [...elements(header)].includes(search[0]), path);
+      const triggers = nodes.filter(node => attr(node, 'aria-controls') === 'blog-search-dialog');
+      assert.equal(triggers.length, 1, path);
+      assert.ok(attr(triggers[0], 'aria-label'));
+      assert.equal(nodes.filter(node => attr(node, 'id') === 'blog-search-dialog').length, 1);
+    }
+  }
+});
