@@ -100,11 +100,14 @@ export const generateBlogOgSvg = (title: string): string => {
 let wasmInitialized = false;
 
 export const generateBlogOgPng = async (title: string): Promise<Uint8Array> => {
+  return renderOgPng(generateBlogOgSvg(title));
+};
+
+export const renderOgPng = async (svg: string): Promise<Uint8Array> => {
   if (!wasmInitialized) {
     await initWasm(resvgWasm as WebAssembly.Module);
     wasmInitialized = true;
   }
-  const svg = generateBlogOgSvg(title);
   const resvg = new Resvg(svg, { font: { fontBuffers: [font] } });
   try {
     const image = resvg.render();

@@ -20,18 +20,24 @@ const guides = ['como-cotizar-un-mvp', 'app-con-ia-a-produccion'].map(slug => {
     : post.data.title;
   return { title, url: withLocalePath(locale, '/blog/' + slug) };
 });
+const canonical = new URL(withLocalePath(locale, '/servicios'), config.site.base_url).href;
+const image = new URL('/og/servicios/' + locale + '.png', config.site.base_url).href;
+const imageAlt = 'GNDX Studio — ' + copy.card.join(' · ');
 const services = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'GNDX Studio',
-  url: new URL(Astro.url.pathname, config.site.base_url).href,
+  '@id': canonical + '#service',
+  mainEntityOfPage: { '@id': canonical + '#webpage' },
+  url: canonical,
+  image,
   description: copy.description,
   provider: { '@id': config.site.base_url + '/#person' },
   ...(locale === 'es' ? { areaServed: { '@type': 'Country', name: 'Colombia' } } : {}),
   serviceType: copy.offers.map(([title]) => title)
 };
 ---
-<Base standalone locale={locale} meta_title={copy.title} description={copy.description}>
+<Base standalone locale={locale} canonical={canonical} image={image} imageAlt={imageAlt} meta_title={copy.title} description={copy.description}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(services)} />
   <studio-experience class="studio">
     <div class="intro">

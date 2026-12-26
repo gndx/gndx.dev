@@ -216,3 +216,30 @@ test('Studio keeps Colombian SEO metadata and a location-neutral sales pitch', (
   assert.match(pitch, /¿Qué recibo al terminar el proyecto\?/);
   assert.match(read('blog/como-cotizar-un-mvp/index.html'), /pesos colombianos/i);
 });
+
+test('Studio shares a localized, crawlable card matching its canonical URL and Service', () => {
+  for (const lang of locales) {
+    const path = (lang === 'es' ? '' : lang + '/') + 'servicios/';
+    const url = 'https://gndx.dev/' + path;
+    const nodes = [...elements(parse(read(path + 'index.html')))];
+    const attr = (node, key) => node.attrs.find(a => a.name === key)?.value;
+    const meta = key => attr(nodes.find(n => [attr(n, 'property'), attr(n, 'name')].includes(key)), 'content');
+    assert.equal(attr(nodes.find(n => attr(n, 'rel') === 'canonical'), 'href'), url);
+    assert.equal(meta('og:url'), url);
+    assert.match(meta('robots'), /^index,follow/);
+    assert.equal(nodes.filter(n => n.tagName === 'h1').length, 1);
+    assert.ok(read('sitemap-0.xml').includes('<loc>' + url + '</loc>'));
+    const image = 'https://gndx.dev/og/servicios/' + lang + '.png';
+    assert.equal(meta('og:image'), image);
+    assert.equal(meta('twitter:image'), image);
+    assert.equal(meta('twitter:card'), 'summary_large_image');
+    assert.match(meta('og:image:alt'), /GNDX Studio/);
+    const png = readFileSync(root + new URL(image).pathname);
+    assert.equal(png.readUInt32BE(16), 1200);
+    assert.equal(png.readUInt32BE(20), 630);
+    const service = nodes.filter(n => attr(n, 'type') === 'application/ld+json')
+      .map(n => JSON.parse(n.childNodes[0].value)).find(s => s['@type'] === 'Service');
+    assert.equal(service.image, image);
+    assert.equal(service.mainEntityOfPage['@id'], url + '#webpage');
+  }
+});

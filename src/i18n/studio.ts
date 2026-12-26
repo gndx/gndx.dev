@@ -1,5 +1,6 @@
 export const studio = {
   es: {
+    card: ['Desarrollo web y MVP', 'Automatización con IA'],
     title: 'Desarrollo de software a la medida en Colombia | GNDX Studio',
     description: 'Desarrollo aplicaciones web y MVP para empresas en Colombia. Desde Medellín, te ayudo a automatizar procesos con IA y a llevar tu prototipo a producción.',
     intro: 'Soy Oscar Barajas. Desarrollo aplicaciones web a la medida, llevo prototipos a producción y automatizo tareas que le quitan tiempo a tu equipo.',
@@ -22,6 +23,7 @@ export const studio = {
     action: 'Hablar con Oscar en LinkedIn', about: 'Conoce mi trayectoria'
   },
   en: {
+    card: ['Web apps and MVPs', 'AI automation'],
     title: 'MVP development, web apps and AI automation | GNDX Studio',
     description: 'Work with Oscar Barajas to launch a web app, review an AI-built prototype or automate a business workflow.',
     intro: 'I’m Oscar Barajas. I help you turn an idea or an AI-built prototype into a web app your customers can use.',
@@ -44,6 +46,7 @@ export const studio = {
     action: 'Contact Oscar on LinkedIn', about: 'My background'
   },
   pt: {
+    card: ['Aplicações web e MVPs', 'Automação com IA'],
     title: 'Desenvolvimento de MVP, aplicações web e IA | GNDX Studio',
     description: 'Trabalhe com Oscar Barajas para lançar um aplicativo web, revisar um protótipo criado com IA ou automatizar um processo da sua empresa.',
     intro: 'Sou Oscar Barajas. Ajudo você a transformar uma ideia ou um protótipo criado com IA em uma aplicação web que seus clientes possam usar.',
