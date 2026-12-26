@@ -1,6 +1,7 @@
 ---
 title: "Creé una app con IA, ¿cómo sé si está lista para producción?"
 description: "Prueba tu app con dos cuentas y datos ficticios. Revisa permisos, envíos duplicados y recuperación antes de invitar a tus primeros usuarios."
+heroImage: '/blog/app-con-ia-a-produccion/portada-es.webp'
 pubDate: '2026-12-25T17:00:00Z'
 categories: ['desarrollo de software', 'inteligencia artificial']
 tags: ['vibecoding', 'desarrollo web']
@@ -12,7 +13,11 @@ Esa es la primera prueba que haría antes de compartir el enlace con mis cliente
 
 En el [ejemplo de vibecoding](/blog/que-es-vibecodear-y-por-que-esta-tan-de-moda/) dividimos la cuenta de una cena. Imagina que le agregas una opción para guardar los gastos de cada grupo. ¿Quién puede ver lo que guardaste?
 
+![Cuatro pruebas para publicar una aplicación creada con IA.](/blog/app-con-ia-a-produccion/portada-es.webp)
+
 ## 1. Prueba con dos personas
+
+![Luis solo ve la cena privada de Ana mientras tenga una invitación vigente.](/blog/app-con-ia-a-produccion/permisos-es.webp)
 
 En una versión de pruebas de tu aplicación, usa dos cuentas propias y datos inventados. Llama a una Ana y a la otra Luis.
 
@@ -25,6 +30,8 @@ Si falla alguno de estos pasos, detén la publicación. Revisa los permisos en e
 
 ## 2. Guarda el mismo gasto dos veces
 
+![Reintentar el mismo gasto debe conservar $90.000, sin duplicarlo a $180.000.](/blog/app-con-ia-a-produccion/reintento-es.webp)
+
 En el celular, toca dos veces «Guardar». Luego vuelve a intentarlo como si se hubiera cortado la conexión antes de recibir la confirmación.
 
 ¿Cuánto aparece en la cena? Si son $180.000, acabas de encontrar un problema que tus usuarios van a notar. Pide que cada operación tenga un identificador y que el servidor reconozca los reintentos. Comprueba también que puedas registrar dos gastos legítimos del mismo valor.
@@ -33,11 +40,15 @@ Prueba también el formato de moneda. Si la app se va a usar en Colombia, escrib
 
 ## 3. Averigua qué pasa cuando la IA falla
 
+![La app permite corregir un recibo borroso o escribir el total si la IA no responde.](/blog/app-con-ia-a-produccion/manual-es.webp)
+
 Si tu app lee fotos de recibos, prueba con una imagen borrosa. ¿Te deja corregir el total antes de guardarlo? ¿Puedes escribirlo a mano si se agota el presupuesto del servicio?
 
 Para esta demo dejaría la lectura automática como una ayuda opcional. Dividir la cena debería seguir funcionando aunque el proveedor tarde en responder.
 
 ## 4. Ensaya cómo volver atrás
+
+![Restaura la copia en otro entorno y prueba los datos y permisos con la versión anterior.](/blog/app-con-ia-a-produccion/retorno-es.webp)
 
 Haz una copia de los datos de prueba y restáurala en un entorno separado. Abre la cena y comprueba el total y los permisos de Ana y Luis. Después prueba volver a la versión anterior de la app y verifica que siga leyendo esos datos.
 

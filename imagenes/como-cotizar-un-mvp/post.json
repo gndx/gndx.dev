@@ -1,0 +1,13 @@
+{
+  "slug": "como-cotizar-un-mvp",
+  "idiomas": [
+    "es",
+    "en",
+    "pt"
+  ],
+  "posts": {
+    "es": "src/content/blog/es/como-cotizar-un-mvp.md",
+    "en": "src/content/blog/en/como-cotizar-un-mvp.md",
+    "pt": "src/content/blog/pt/como-cotizar-un-mvp.md"
+  }
+}

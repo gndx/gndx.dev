@@ -1,0 +1,13 @@
+{
+  "slug": "081226-como-investigo-una-caida-de-trafico-en-search-console",
+  "idiomas": [
+    "es",
+    "en",
+    "pt"
+  ],
+  "posts": {
+    "es": "src/content/blog/es/081226-como-investigo-una-caida-de-trafico-en-search-console.md",
+    "en": "src/content/blog/en/081226-como-investigo-una-caida-de-trafico-en-search-console.md",
+    "pt": "src/content/blog/pt/081226-como-investigo-una-caida-de-trafico-en-search-console.md"
+  }
+}

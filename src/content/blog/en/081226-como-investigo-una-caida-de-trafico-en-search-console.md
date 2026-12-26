@@ -1,6 +1,7 @@
 ---
 title: 'My blog lost 45% of its Google clicks: where I started'
 description: 'A real example from gndx.dev: find the page behind a traffic drop and check Search Console before changing your site.'
+heroImage: '/blog/081226-como-investigo-una-caida-de-trafico-en-search-console/portada-en.webp'
 pubDate: '2026-12-08T19:00:00.000Z'
 authors: ['gndx']
 categories: ['tools']
@@ -19,13 +20,19 @@ One guide gave me a place to start: my [English tutorial on installing NVM on Ub
 
 That tutorial accounts for **43% of the lost clicks**, not the entire drop. Meanwhile, my [guide to making Reels with AI](/blog/141126-asi-hago-mis-reels-con-ia/) gained four clicks. A decline across the site doesn't mean every page is losing ground.
 
+![Google clicks to gndx.dev fell 45%, from 252 to 139.](/blog/081226-como-investigo-una-caida-de-trafico-en-search-console/portada-en.webp)
+
 ## Step 1 · Find the page that drove the drop
+
+![The English NVM guide lost 49 clicks and the other pages lost 64, for a total of 113.](/blog/081226-como-investigo-una-caida-de-trafico-en-search-console/perdida-en.webp)
 
 In Search Console, open **Performance → Search results**, select **Web** as the search type, and compare October with November. In **Pages**, sort by the change in clicks, not just by which URLs got the most traffic.
 
 If you prefer a spreadsheet, export both periods, join the rows by URL, and calculate November clicks minus October clicks. Sort from the steepest drop. Start with the page that accounts for a meaningful share of the loss, and compare it with a page that held steady.
 
 ## Step 2 · Check which searches showed that page
+
+![Check demand, country mix and search results as impressions, position or CTR change.](/blog/081226-como-investigo-una-caida-de-trafico-en-search-console/consultas-en.webp)
 
 Filter by the exact URL and open **Queries**. For the queries that lost the most clicks, look at impressions, average position and click-through rate (CTR), the share of impressions that turned into clicks.
 
@@ -36,6 +43,8 @@ Filter by the exact URL and open **Queries**. For the queries that lost the most
 Then group the daily data into full weeks. If the decline started before a deployment, that deployment didn't start it. If the timing matches, it's a clue, not proof. If you suspect an indexing problem, use **URL Inspection** to see the current status and which URL Google considers the main one.
 
 ## What I could fix without waiting
+
+![The NVM example moved from Node.js 14 to Node.js 24 LTS at the same URL.](/blog/081226-como-investigo-una-caida-de-trafico-en-search-console/version-en.webp)
 
 The NVM guide still used Node.js 14 as its LTS example. That's something I could verify without more data, so I updated the commands and used Node.js 24 LTS without changing the URL people already find.
 

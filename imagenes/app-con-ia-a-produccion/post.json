@@ -1,0 +1,13 @@
+{
+  "slug": "app-con-ia-a-produccion",
+  "idiomas": [
+    "es",
+    "en",
+    "pt"
+  ],
+  "posts": {
+    "es": "src/content/blog/es/app-con-ia-a-produccion.md",
+    "en": "src/content/blog/en/app-con-ia-a-produccion.md",
+    "pt": "src/content/blog/pt/app-con-ia-a-produccion.md"
+  }
+}
