@@ -178,32 +178,16 @@ const copy = {
 </style>
 
 <script>
-  type Post = {
-    url: string;
-    locale: string;
-    title: string;
-    description: string;
-    keywords: string;
-    body: string;
-  };
+  import { buildSearchIndex, normalize, type Post } from '@utils/blogSearch';
+  import { defaultLocale } from '@i18n/config';
 
-  const normalize = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-
-  const indexPost = (post: Post) => ({
-    ...post,
-    titleText: normalize(post.title),
-    summaryText: normalize(`${post.title} ${post.description} ${post.keywords}`),
-    fullText: normalize(`${post.title} ${post.description} ${post.keywords} ${post.body}`)
-  });
-
-  let indexPromise: Promise<ReturnType<typeof indexPost>[]> | undefined;
+  let indexPromise: Promise<Post[]> | undefined;
 
   function loadIndex() {
     return indexPromise ??= fetch('/api/blog-search.json')
       .then(async (response) => {
         if (!response.ok) throw new Error('Search index unavailable');
-        const posts: Post[] = await response.json();
-        return posts.map(indexPost);
+        return response.json() as Promise<Post[]>;
       })
       .catch((error) => {
         indexPromise = undefined;
@@ -220,7 +204,7 @@ const copy = {
       const trigger = this.querySelector<HTMLButtonElement>('.trigger')!;
       const clear = this.querySelector<HTMLButtonElement>('.clear')!;
       const topics = this.querySelector<HTMLElement>('.topics')!;
-      let posts: Awaited<ReturnType<typeof loadIndex>> | undefined;
+      let posts: ReturnType<typeof buildSearchIndex> | undefined;
 
       const render = () => {
         const query = normalize(input.value.trim());
@@ -240,7 +224,6 @@ const copy = {
             post,
             score: (post.titleText.includes(query) ? 4 : 0)
               + (terms.every((term) => post.summaryText.includes(term)) ? 2 : 0)
-              + Number(post.locale === this.dataset.locale)
           }))
           .sort((a, b) => b.score - a.score);
 
@@ -275,7 +258,7 @@ const copy = {
 
         status.textContent = this.dataset.loading ?? '';
         try {
-          posts = await loadIndex();
+          posts = buildSearchIndex(await loadIndex(), this.dataset.locale ?? defaultLocale);
           render();
         } catch {
           status.textContent = this.dataset.error ?? '';

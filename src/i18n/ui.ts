@@ -2,7 +2,7 @@ import type { Locale } from './config';
 
 export const ui = {
   es: {
-    nav: { home: 'Inicio', about: 'Acerca', stack: 'Stack', courses: 'Cursos', mentoring: 'Mentoría' },
+    nav: { home: 'Inicio', about: 'Acerca', services: 'Servicios', stack: 'Stack', courses: 'Cursos', mentoring: 'Mentoría' },
     labels: {
       blog: 'Blog',
       tags: 'Tags',
@@ -16,7 +16,7 @@ export const ui = {
     }
   },
   en: {
-    nav: { home: 'Home', about: 'About', stack: 'Stack', courses: 'Courses', mentoring: 'Mentoring' },
+    nav: { home: 'Home', about: 'About', services: 'Services', stack: 'Stack', courses: 'Courses', mentoring: 'Mentoring' },
     labels: {
       blog: 'Blog',
       tags: 'Tags',
@@ -30,7 +30,7 @@ export const ui = {
     }
   },
   pt: {
-    nav: { home: 'Inicio', about: 'Sobre', stack: 'Stack', courses: 'Cursos', mentoring: 'Mentoria' },
+    nav: { home: 'Inicio', about: 'Sobre', services: 'Serviços', stack: 'Stack', courses: 'Cursos', mentoring: 'Mentoria' },
     labels: {
       blog: 'Blog',
       tags: 'Tags',

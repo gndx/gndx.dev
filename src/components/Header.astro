@@ -28,6 +28,7 @@ const menuLabels: Record<Locale, { open: string; close: string }> = {
 const main: NavigationLink[] = [
   { name: copy.nav.home, url: withLocalePath(locale, '/') },
   { name: copy.nav.about, url: withLocalePath(locale, '/about') },
+  { name: copy.nav.services, url: withLocalePath(locale, '/servicios') },
   { name: copy.nav.stack, url: withLocalePath(locale, '/stack') },
   { name: copy.nav.courses, url: withLocalePath(locale, '/cursos') },
   { name: copy.nav.mentoring, url: 'https://mentor.gndx.dev/' },
@@ -170,6 +171,10 @@ const isHome = Astro.url.pathname === homeUrl;
     color: var(--nd-text-secondary);
     transition: color 200ms ease;
     white-space: nowrap;
+  }
+
+  @media (min-width: 768px) and (max-width: 900px) {
+    .nd-nav-link { padding-inline: 5px; letter-spacing: .02em; }
   }
 
   .nd-nav-link:hover {

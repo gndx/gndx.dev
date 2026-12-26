@@ -101,3 +101,5 @@ The benefit is direct:
 - you avoid letting AI do everything at once
 
 This turns vibecoding into a more controlled process without killing speed.
+
+Have a demo ready? Try [four checks before launching your app](/en/blog/app-con-ia-a-produccion/). For help getting it into production, [work with me at GNDX Studio](/en/servicios/).

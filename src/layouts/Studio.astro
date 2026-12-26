@@ -1,0 +1,222 @@
+---
+import Base from './Base.astro';
+import StudioStack from '@components/StudioStack.astro';
+import config from '@config/config.json';
+import social from '@config/social';
+import { type Locale, withLocalePath } from '@i18n/config';
+import { studio } from '@i18n/studio';
+import { getPostsByLocale } from '@utils/i18nContent';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = studio[locale];
+const contact = social.networks.find(network => network.name === 'linkedin')!.url;
+const posts = await getPostsByLocale(locale);
+const guides = ['como-cotizar-un-mvp', 'app-con-ia-a-produccion'].map(slug => {
+  const post = posts.find(entry => entry.id === slug);
+  if (!post) throw new Error(`Missing Studio guide: ${locale}/${slug}`);
+  const title = locale === 'es' && slug === 'como-cotizar-un-mvp'
+    ? 'Cómo cotizar un MVP y comparar dos propuestas de desarrollo'
+    : post.data.title;
+  return { title, url: withLocalePath(locale, '/blog/' + slug) };
+});
+const services = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'GNDX Studio',
+  url: new URL(Astro.url.pathname, config.site.base_url).href,
+  description: copy.description,
+  provider: { '@id': config.site.base_url + '/#person' },
+  ...(locale === 'es' ? { areaServed: { '@type': 'Country', name: 'Colombia' } } : {}),
+  serviceType: copy.offers.map(([title]) => title)
+};
+---
+<Base standalone locale={locale} meta_title={copy.title} description={copy.description}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(services)} />
+  <studio-experience class="studio">
+    <div class="intro">
+      <div>
+        <a class="byline" href={withLocalePath(locale, '/about')}>
+          <img width="32" height="32" src={config.author.avatar} alt=""/> Oscar Barajas / @gndx
+        </a>
+        <h1>GNDX Studio<span>.</span></h1>
+        <p>{copy.intro}</p>
+        <div class="actions">
+          <a class="primary" href="#contacto">{copy.cta} <span aria-hidden="true">↗</span></a>
+          <a href="#servicios">{copy.explore} ↓</a>
+        </div>
+      </div>
+      <div class="art"><StudioStack /></div>
+    </div>
+    <section id="servicios">
+      <h2>{copy.heading}</h2>
+      <div class="cards">
+        {copy.offers.map(([title, text, outcome], i) => (
+          <div class="offer">
+            <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d={['M3 5H29V27H3ZM3 11H29M7 8H9M11 8H13M9 19H23M16 13V25','M16 3L29 8V15Q29 24 16 30Q3 24 3 15V8ZM10 16L14 20L22 12','M3 3H13V13H3ZM19 19H29V29H19ZM13 8H24V16M20 12L24 16L28 12M19 24H8V16M4 20L8 16L12 20'][i]}/>
+            </svg>
+            <h3>{title}</h3><p>{text}</p><strong>{outcome}</strong>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section class="process">
+      <div class="story">
+        <h2>{copy.process}</h2>
+        <svg class="drawing" viewBox="0 0 380 204" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M0 15H380M0 187H380M24 0V204M352 0V204" stroke-dasharray="3 5" opacity=".3"/>
+          <rect x="24" y="15" width="328" height="172" rx="8" fill="var(--nd-surface)" stroke="var(--nd-border-visible)"/>
+          <path d="M24 43H352" stroke="var(--nd-border-visible)"/>
+          {[38,48,58].map(x=><circle cx={x} cy="29" r="2" fill="currentColor" stroke="none"/>)}
+          <g class="wire" stroke-dasharray="4 4">
+            <path d="M46 66H158V164H46ZM46 66L158 164M46 164L158 66"/>
+            <path d="M180 74H320M180 91H280M180 108H310M180 135H256V159H180Z"/>
+          </g>
+          <g class="demo">
+            <rect x="46" y="66" width="112" height="98" rx="5" fill="var(--nd-border)" stroke="none"/>
+            <path d="M46 145L85 104L110 130L132 112L158 145" stroke-width="3"/>
+            <circle cx="119" cy="91" r="9" stroke="none" fill="var(--nd-accent)"/>
+            <path d="M180 74H313" stroke-width="9"/>
+            <path d="M180 97H295M180 110H272" stroke-width="5" opacity=".5"/>
+            <rect x="180" y="135" width="76" height="24" rx="4" fill="var(--nd-accent)" stroke="none"/>
+            <path d="M209 147H227L222 142M227 147L222 152" stroke="white"/>
+          </g>
+          <g class="launch">
+            <circle cx="188" cy="115" r="47" stroke="var(--nd-border-visible)"/>
+            <circle cx="188" cy="115" r="35" stroke="none" fill="var(--nd-accent)"/>
+            <path d="M172 115L184 127L205 104" stroke-width="5" stroke="white"/>
+            <path d="M76 85h12m-6-6v12M273 122h12m-6-6v12M112 139h8m-4-4v8M253 82h8m-4-4v8"/>
+          </g>
+        </svg>
+      </div>
+      <ol>
+        {copy.steps.map(([title, text], i) => (
+          <li><span aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+        ))}
+      </ol>
+    </section>
+    {locale === 'es' && (
+      <section class="questions">
+        <h2>Antes de pedir una cotización</h2>
+        <details>
+          <summary>¿Qué recibo al terminar el proyecto?</summary>
+          <p>Lo acordamos por escrito antes de empezar. Si construimos una aplicación, te entrego el código, los accesos y una guía para ponerla en marcha. Si revisamos un prototipo, recibes un diagnóstico con los problemas ordenados por prioridad y los pasos para resolverlos.</p>
+        </details>
+        <details>
+          <summary>¿Qué gastos tendré después del lanzamiento?</summary>
+          <p>Depende de las herramientas que use tu aplicación y de cuántas personas la usen. El alojamiento puede tener una tarifa fija, mientras que el envío de mensajes o el uso de IA suelen cobrarse por consumo. En esta <a href="/blog/como-cotizar-un-mvp/">guía para comparar cotizaciones</a> te muestro cómo calcular el costo del primer año.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si ya tengo un prototipo hecho con IA?</summary>
+          <p>Muéstrame una demo con datos de prueba. Revisamos qué funciona, qué se puede reutilizar y qué hace falta para que tus clientes puedan usarla. Para la primera conversación basta con un video o una demo pública. Evita compartir contraseñas o datos de clientes.</p>
+        </details>
+      </section>
+    )}
+    <section>
+      <h2>{copy.reading}</h2>
+      {guides.map(guide => <a class="guide" href={guide.url}>{guide.title}<span aria-hidden="true">→</span></a>)}
+    </section>
+    <section id="contacto">
+      <h2>{copy.contact}</h2>
+      <p>{copy.brief}</p>
+      <div class="actions">
+        <a class="primary" href={contact}>{copy.action} ↗</a>
+        <a href={withLocalePath(locale, '/about')}>{copy.about} →</a>
+      </div>
+    </section>
+  </studio-experience>
+  <script>
+    import '../scripts/studio';
+  </script>
+</Base>
+<style>
+  .studio { display:block; color:var(--nd-text-display); --line:1px solid var(--nd-border); }
+  .intro,.process,.cards {display:grid;gap:1rem}
+  .intro {grid-template-columns: 1.45fr 1fr; align-items:center; padding:2rem 0 4rem}
+  .byline,.actions,.primary,.guide,li {display:flex;align-items:center;gap:.8rem}
+  .byline,li>span {font: .8rem var(--font-space-mono); color:var(--nd-text-secondary)}
+  .byline {width:fit-content}
+  .byline img {border-radius:50%}
+  h1,h2,h3 {font-weight:700;line-height:1.08;text-wrap:balance}
+  h1 {font-size:clamp(2.6rem,8vw,6.5rem);letter-spacing:-.07em;margin:1.4rem 0}
+  h1 span {color:var(--nd-accent)}
+  p {line-height:1.6;color:color-mix(in srgb,var(--nd-text-primary) 70%,var(--nd-text-secondary))}
+  .intro p,#contacto p {font-size:clamp(1.08rem,1.65vw,1.38rem);max-width:49ch;text-wrap:pretty}
+  .actions {margin-top:2rem;flex-wrap:wrap;gap:1.5rem;font-weight:600}
+  .primary {background:var(--nd-text-display);color:var(--nd-black);padding:.9rem 1.25rem;border-radius:.55rem}
+  .primary:hover {opacity:.85}
+  a:not(.primary):hover {text-decoration:underline;text-underline-offset:5px}
+  section {padding:clamp(2.5rem,5vw,4.5rem) 0;border-top:var(--line)}
+  h2 {font-size:clamp(2rem,3.6vw,3rem);letter-spacing:-.05em;margin-bottom:2rem}
+  h3 {font-size:1.4rem;letter-spacing:-.03em;margin-bottom:.75rem}
+  .cards {grid-template-columns:repeat(3,1fr)}
+  .offer {border:var(--line);border-radius:1rem;background:var(--nd-surface);padding:clamp(1.2rem,2.3vw,2rem);display:flex;flex-direction:column}
+  .offer svg {margin-bottom:2rem}
+  .offer p {margin-bottom:1.5rem}
+  strong {margin-top:auto;padding-top:1rem;border-top:var(--line);font-size:.95rem;font-weight:500}
+  .process {grid-template-columns:2fr 3fr}
+  li {align-items:baseline;gap:1.4rem}
+  li+li {margin-top:1.7rem;padding-top:1.7rem;border-top:var(--line)}
+  details {border-top:var(--line);padding-block:1.2rem}
+  summary {font-size:clamp(1.1rem,2vw,1.35rem);font-weight:600;cursor:pointer}
+  details p {max-width:70ch;margin-top:.8rem}
+  details a {text-decoration:underline;text-underline-offset:3px}
+  .guide {justify-content:space-between;font-size:clamp(1.15rem,2vw,1.55rem);border-top:var(--line);padding:1.3rem 0}
+  #contacto {background:var(--nd-surface);border:var(--line);border-radius:1rem;text-align:center;padding-inline:1.25rem}
+  #contacto p {margin:auto}
+  #contacto .actions {justify-content:center}
+  .story {align-self:start}
+  .drawing {width:min(90%,380px);color:var(--nd-text-primary)}
+  .drawing g {transform-origin:center;transform-box:fill-box}
+  .wire,.launch {opacity:0}
+  summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1.2rem}
+  summary::-webkit-details-marker {display:none}
+  summary::after {content:'+';font:1.6rem var(--font-space-mono);line-height:1}
+  details[open] summary::after {transform:rotate(45deg)}
+  .offer {position:relative;overflow:hidden}
+  .guide span {font-size:1.5rem}
+  @media(prefers-reduced-motion:no-preference){
+    .intro h1 {animation:title-in .85s cubic-bezier(.2,.8,.2,1)}
+    @keyframes title-in {from{clip-path:inset(0 0 100% 0);transform:translateY(14px)}to{clip-path:inset(0)}}
+    .arrived {animation:rise .65s cubic-bezier(.2,.8,.2,1) backwards}
+    @keyframes rise {from {opacity:.55;translate:0 24px}}
+    .offer,.guide,.primary {transition:transform .3s ease,border-color .3s}
+    .offer:before {content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(230px at var(--x,50%) var(--y,0%),var(--nd-accent-subtle),transparent);transition:opacity .3s}
+    .offer svg,.guide span,summary::after {transition:transform .3s,color .3s}
+    .guide:is(:hover,:focus-visible) span {transform:translateX(-8px) rotate(-38deg);color:var(--nd-accent)}
+    .primary:is(:hover,:focus-visible) {transform:translateY(-3px)}
+    details[open] p {animation:rise .32s ease-out}
+    .process ol {position:relative;padding-left:1.5rem;border-left:var(--line)}
+    .process ol::before {content:"";position:absolute;left:-1px;top:0;height:100%;width:2px;background:var(--nd-accent);transform-origin:top;transform:scaleY(var(--progress,0))}
+    .process li>span {transition:color .3s}
+    [data-phase="0"] li:first-child>span,[data-phase="1"] li:nth-child(2)>span,[data-phase="2"] li:last-child>span {color:var(--nd-text-display);text-decoration:underline var(--nd-accent) 2px;text-underline-offset:6px}
+    .drawing g {transition:opacity .35s,transform .45s}
+    [data-phase="0"] .wire,[data-phase="2"] .launch {opacity:1}
+    [data-phase="0"] .demo,[data-phase="2"] .demo {opacity:0;transform:scale(.9)}
+    .launch {transform:scale(.65)}
+    [data-phase="2"] .launch {transform:scale(1)}
+  }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .offer:hover {transform:translateY(-5px);border-color:var(--nd-text-disabled)}
+    .offer:hover::before {opacity:1}
+    .offer:hover svg {transform:scale(1.12);color:var(--nd-text-display)}
+  }
+  @media(min-width:801px) and (prefers-reduced-motion:no-preference){
+    .offer:nth-child(2) {animation-delay:.08s}
+    .offer:nth-child(3) {animation-delay:.16s}
+    .story {position:sticky;top:12vh}
+    .process li {padding-block:clamp(2rem,8vh,5.5rem);margin-top:0}
+    .process li h3 {font-size:clamp(1.5rem,2.5vw,2.1rem)}
+    .process li p {font-size:1.1rem;max-width:50ch}
+  }
+  @media(max-width: 800px){
+    .drawing {display:none}
+    .intro,.process,.cards {grid-template-columns:1fr}
+    .intro {padding:1rem 0 2rem}
+    .art {width:min(72%,320px);margin:0 auto}
+    h1 {font-size:clamp(2.6rem,14vw,5.5rem)}
+    .actions {gap:1.25rem;font-size:.95rem}
+    .process h2 {margin-bottom:1rem}
+  }
+</style>

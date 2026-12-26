@@ -101,3 +101,5 @@ O benefício é direto:
 - evita que a IA faça tudo de uma vez
 
 Isso transforma o vibecoding em um processo mais controlado, sem matar a velocidade.
+
+Já tem um protótipo? Faça [quatro testes antes de publicar seu aplicativo](/pt/blog/app-con-ia-a-produccion/). Se precisar de ajuda para colocá-lo em produção, [trabalhe comigo no GNDX Studio](/pt/servicios/).

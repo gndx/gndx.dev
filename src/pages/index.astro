@@ -8,7 +8,11 @@ const locale = 'es';
 const posts = await getPostsByLocale(locale);
 ---
 
-<Base locale={locale}>
+<Base
+  locale={locale}
+  meta_title="Oscar Barajas (@gndx) | Desarrollo web e IA en Medellín"
+  description="Soy Oscar Barajas, desarrollador y profesor de tecnología en Medellín, Colombia. Encuentra guías de JavaScript e IA y servicios de desarrollo web con GNDX Studio."
+>
   <Posts posts={posts} locale={locale} />
   <HomePagination locale={locale} />
 </Base>

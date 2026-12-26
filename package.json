@@ -55,7 +55,8 @@
   "dependencies": {
     "@resvg/resvg-wasm": "^2.6.2",
     "@tailwindcss/vite": "^4.3.0",
-    "astro-md-generator": "^1.0.0"
+    "astro-md-generator": "^1.0.0",
+    "motion": "15.0.3"
   },
   "overrides": {
     "@tailwindcss/typography": {

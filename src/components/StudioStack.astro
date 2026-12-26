@@ -1,0 +1,61 @@
+<div class="machine" aria-hidden="true">
+  <div class="gridpaper"></div>
+  <div class="halo"></div>
+  <div class="rotor">
+    {['base','core','lid'].map((name,i) => (
+      <div class:list={['module',name]} style={`--level:${i-1}`}>
+        <div class="side front"></div><div class="side left"></div>
+        <div class="face">
+          <svg viewBox="0 0 300 300" fill="none">
+            <g stroke="currentColor" stroke-width="1">
+              <rect x="12" y="12" width="276" height="276" rx="3" opacity=".4"/>
+              {[0,90,180,270].map(angle => (
+                <g transform={`rotate(${angle} 150 150)`}>
+                  <circle cx="24" cy="24" r="5.5" fill="#101010"/>
+                  <path d="M21 27L27 21"/>
+                  {Array.from({length:9},(_,j)=><path d={`M${45+j*5} 22v7`} opacity=".65"/>)}
+                  <path d="M12 116h5v68h-5M44 90V44H90" opacity=".7"/>
+                  <path d="M12 143h10m-10 7h15m-15 7h10"/>
+                </g>
+              ))}
+              {i === 2 ? (
+                <g>
+                  <rect x="60" y="60" width="180" height="180" rx="22" fill="#111" stroke="#888"/>
+                  <rect x="66" y="66" width="168" height="168" rx="17" stroke="#333"/>
+                  <path d="M118 119L87 150l31 31M182 119l31 31-31 31M164 101l-28 98" stroke="#fff" stroke-width="12"/>
+                  <circle cx="223" cy="223" r="4" fill="#ff2530" stroke="none"/>
+                </g>
+              ) : Array.from({length:7},(_,j)=><rect x={39+11*j} y={39+11*j} width={222-22*j} height={222-22*j} opacity=".5"/>)}
+            </g>
+            <text x="150" y="275" text-anchor="middle" fill="currentColor" font-size="10" letter-spacing="2">GNDX / 0{i+1}</text>
+          </svg>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .machine {position:relative;aspect-ratio:1.1;container-type:inline-size;isolation:isolate;pointer-events:none}
+  .gridpaper,.halo,.rotor,.module,.side,.face {position:absolute}
+  .gridpaper {inset:0;background:radial-gradient(currentColor 1px,transparent 1.3px) center/13px 13px;opacity:.32;mask-image:radial-gradient(ellipse,#000 30%,transparent 74%)}
+  .halo {inset:15% 0 0;background:radial-gradient(ellipse,#ff001c4a,transparent 65%)}
+  .rotor,.module {transform-style:preserve-3d}
+  .rotor {width:56%;aspect-ratio:1;left:22%;top:calc(50% - 28cqw);
+    transform:rotateX(calc(57deg + var(--pitch,0deg))) rotateZ(calc(-38deg + var(--yaw,0deg) + var(--turn,0deg)))}
+  .module {inset:0;transform:translateZ(calc(var(--level) * var(--gap,17cqw)));color:#ddd}
+  .side {background:repeating-linear-gradient(90deg,#aaa 0 1px,#191919 1px 4px);border:1px solid #858585;backface-visibility:hidden}
+  .front {top:100%;width:100%;height:4cqw;transform-origin:top;transform:rotateX(-90deg)}
+  .left {right:100%;height:100%;width:4cqw;transform-origin:right;transform:rotateY(-90deg);background:linear-gradient(#151515,#444 70%,#111)}
+  .face {inset:0;background:linear-gradient(125deg,#555,#141414 40%,#292929 80%,#444);border:1px solid #ccc;box-shadow:inset 0 0 0 3px #141414}
+  .face svg {width:100%;font-family:var(--font-space-mono)}
+  .core .face {background:linear-gradient(135deg,#ff5656,#a40009 55%,#ff2630);box-shadow:0 0 7cqw #ff001c99,inset 0 0 18px #ff6565;border-color:#ff8a8a}
+  .core .side {background:repeating-linear-gradient(90deg,#ff4141 0 1px,#9a0009 1px 4px);border-color:#ff6060}
+  .base .face {background:linear-gradient(125deg,#222,#120506,#511 80%,#222)}
+  @media(prefers-reduced-motion:no-preference){
+    .module {animation:assemble 1.25s cubic-bezier(.2,.75,.2,1) both}
+    .rotor {transition:transform .24s ease-out}
+    .face:after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff3 50%,transparent 65%) 100% 0/300% 100%;animation:sweep 1.45s .25s both}
+    @keyframes assemble {from {transform:translateZ(calc(var(--level)*4cqw)) rotateZ(22deg)}}
+    @keyframes sweep {from {background-position:100% 0} to {background-position:0 0}}
+  }
+</style>

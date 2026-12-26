@@ -27,6 +27,7 @@ export interface Props {
   paginationPrev?: string;
   paginationNext?: string;
   heroPrimaryHeading?: boolean;
+  standalone?: boolean;
   blogpost?: boolean;
   locale?: Locale;
   articlePublishedTime?: string;
@@ -99,13 +100,14 @@ const jsonFeedPath = locale === 'es' ? '/feed.json' : `/${locale}/feed.json`;
 const markdownPath = blogpost
   ? `${Astro.url.pathname.replace(/\/$/, '')}.md`
   : undefined;
+const showProfile = !blogpost && !Astro.props.standalone;
 const isDev = import.meta.env.DEV;
 const robots = noindex
   ? 'noindex,follow'
   : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
 
 const ogLocaleMap: Record<Locale, string> = {
-  es: 'es_ES',
+  es: 'es_CO',
   en: 'en_US',
   pt: 'pt_BR'
 };
@@ -265,7 +267,7 @@ const serializedWebsiteLd = JSON.stringify(websiteLd).replace(/</g, '\\u003c');
     <ClientRouter />
   </head>
   <body>
-    {!blogpost && (
+    {showProfile && (
       <div style='border-bottom: 1px solid var(--nd-border); background: var(--nd-surface); padding: 10px 16px; border-left: 3px solid var(--nd-warning);'>
         <p style='text-align: center; font-size: 14px; font-weight: 500; letter-spacing: 0.01em;'>
           <a href='https://mentor.gndx.dev/' style='color: var(--nd-warning); transition: color 200ms ease;'>
@@ -275,11 +277,11 @@ const serializedWebsiteLd = JSON.stringify(websiteLd).replace(/</g, '\\u003c');
       </div>
     )}
     <Header locale={locale} alternateUrls={alternateUrls} />
-    {!blogpost && <Hero isPrimaryHeading={heroPrimaryHeading ?? pathWithoutLocale === '/'} />}
+    {showProfile && <Hero isPrimaryHeading={heroPrimaryHeading ?? pathWithoutLocale === '/'} />}
     <main class='mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8'>
       <slot />
     </main>
-    {!blogpost && <FeaturedVideos />}
+    {showProfile && <FeaturedVideos />}
     <Footer locale={locale} />
     <script>
       // This is a hack to get vite-plugin-pwa to generate a sw.js file.

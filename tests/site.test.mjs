@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parse } from 'parse5';
+import { buildSearchIndex } from '../src/utils/blogSearch.ts';
 
 const root = 'dist/client';
 const read = file => readFileSync(root + '/' + file, 'utf8');
@@ -20,6 +21,17 @@ test('Search and feeds cover the published posts in each language', () => {
     for (const entry of entries) {
       assert.ok(entry.title && entry.body && pages.has(entry.url), entry.url);
     }
+  }
+});
+
+test('Search indexes only the active language, even when the same topic exists in all three', () => {
+  for (const locale of locales) {
+    const index = buildSearchIndex(posts, locale);
+    assert.deepEqual(index.map(post => post.url), posts.filter(post => post.locale === locale).map(post => post.url));
+    const matches = index.filter(post => post.fullText.includes('javascript'));
+    assert.ok(matches.length > 0);
+    assert.ok(matches.every(post => post.locale === locale));
+    assert.deepEqual(buildSearchIndex(posts.filter(post => post.locale !== locale), locale), []);
   }
 });
 
@@ -167,4 +179,40 @@ test('Search has a single accessible header trigger on home, blog and article pa
       assert.equal(nodes.filter(node => attr(node, 'id') === 'blog-search-dialog').length, 1);
     }
   }
+});
+
+test('Studio and its guides link to each other in the active language', () => {
+  for (const locale of locales) {
+    const prefix = locale === 'es' ? '/' : '/' + locale + '/';
+    const studio = prefix + 'servicios/';
+    const links = (path, tag) => {
+      const root = [...elements(parse(read(path.slice(1) + 'index.html')))].find(node => node.tagName === tag);
+      return new Set([...elements(root)].filter(n => n.tagName === 'a').map(n => n.attrs.find(a => a.name === 'href')?.value));
+    };
+    assert.ok(links(prefix, 'header').has(studio));
+    const landing = links(studio, 'main');
+    assert.ok(landing.has('https://www.linkedin.com/in/oscarbarajas/'));
+    for (const slug of ['como-cotizar-un-mvp', 'app-con-ia-a-produccion']) {
+      const guide = prefix + 'blog/' + slug + '/';
+      assert.ok(landing.has(guide), guide);
+      assert.ok(links(guide, 'main').has(studio), guide);
+    }
+  }
+});
+
+test('Studio keeps Colombian SEO metadata and a location-neutral sales pitch', () => {
+  const nodes = [...elements(parse(read('servicios/index.html')))];
+  const attr = (node, key) => node.attrs.find(a => a.name === key)?.value;
+  const service = nodes.filter(node => attr(node, 'type') === 'application/ld+json')
+    .map(node => JSON.parse(node.childNodes[0].value)).find(schema => schema['@type'] === 'Service');
+  assert.equal(service.url, 'https://gndx.dev/servicios/');
+  assert.deepEqual(service.areaServed, { '@type': 'Country', name: 'Colombia' });
+  assert.equal(attr(nodes.find(node => attr(node, 'property') === 'og:locale'), 'content'), 'es_CO');
+  assert.match(nodes.find(node => node.tagName === 'title').childNodes[0].value, /software a la medida en Colombia/i);
+  const studio = nodes.find(node => attr(node, 'class')?.split(' ').includes('studio'));
+  const text = node => node.value ?? (node.childNodes ?? []).map(text).join(' ');
+  const pitch = text(studio);
+  assert.doesNotMatch(pitch, /Medellín|Colombia/i);
+  assert.match(pitch, /¿Qué recibo al terminar el proyecto\?/);
+  assert.match(read('blog/como-cotizar-un-mvp/index.html'), /pesos colombianos/i);
 });
