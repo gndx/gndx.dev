@@ -3,7 +3,7 @@ title: "I built an app with AI. Is it ready for production?"
 description: "Use two test accounts and sample data to check permissions, duplicate submissions and recovery before inviting your first users."
 heroImage: '/blog/app-con-ia-a-produccion/portada-en.webp'
 pubDate: '2026-12-25T17:00:00Z'
-categories: ['software development', 'artificial intelligence']
+categories: ['software development', 'AI']
 tags: ['vibecoding', 'web development']
 ---
 

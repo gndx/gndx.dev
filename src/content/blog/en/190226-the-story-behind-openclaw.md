@@ -3,7 +3,7 @@ title: 'The story behind the project now known as OpenClaw'
 description: 'From Clawdbot to Moltbot and finally OpenClaw: the journey of one of the fastest-growing open-source AI agent projects.'
 pubDate: '2026-02-19T18:00:00.000Z'
 heroImage: '/blog-placeholder.jpg'
-categories: ['artificial-intelligence', 'open-source', 'agents']
+categories: ['AI', 'open-source', 'agents']
 authors: ['gndx']
 tags: ['openclaw', 'clawdbot', 'moltbot', 'ai', 'openai']
 ---

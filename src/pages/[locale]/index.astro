@@ -15,7 +15,15 @@ if (!isLocale(locale)) return Astro.redirect('/');
 const posts = await getPostsByLocale(locale);
 ---
 
-<Base locale={locale}>
+<Base
+  locale={locale}
+  meta_title={locale === 'en'
+    ? 'Oscar Barajas (@gndx) | Web Development and AI in Medellín'
+    : 'Oscar Barajas (@gndx) | Desenvolvimento web e IA em Medellín'}
+  description={locale === 'en'
+    ? 'Explore JavaScript and AI guides by Oscar Barajas, a developer and educator in Medellín, Colombia, and discover web development services from GNDX Studio.'
+    : 'Conheça os guias de JavaScript e IA de Oscar Barajas, desenvolvedor e professor em Medellín, Colômbia, e os serviços de desenvolvimento web do GNDX Studio.'}
+>
   <Posts posts={posts} locale={locale as Locale} />
   <HomePagination locale={locale as Locale} />
 </Base>

@@ -7,6 +7,7 @@ import FormattedDate from '@components/FormattedDate.astro';
 import CalendarIcon from '@icons/CalendarIcon.astro';
 import CategoryIcon from '@icons/CategoryIcon.astro';
 import config from '@config/config.json';
+import { getTopic } from '@i18n/categories';
 import { slugify } from '@utils/slug';
 import { type Locale, withLocalePath } from '@i18n/config';
 
@@ -182,16 +183,16 @@ const serializedBreadcrumbLd = JSON.stringify(breadcrumbLd).replace(/</g, '\\u00
           )
         }
         {
-          categories?.slice(0, 1).map((category) => (
+          categories?.map((category) => (
             <>
               <span class='bp-meta-dot'>·</span>
               <div class='flex flex-wrap items-center gap-1.5'>
                 <CategoryIcon />
                 <a
                   href={withLocalePath(locale, `/categories/${slugify(category)}`)}
-                  class='bp-category-link capitalize'
+                  class='bp-category-link'
                 >
-                  {category}
+                  {getTopic(locale, slugify(category))?.[locale].label ?? category}
                 </a>
               </div>
             </>

@@ -17,7 +17,7 @@ const [section, slug] = currentPath.split('/').filter(Boolean);
 const paths = await Promise.all(locales.map(async (lang) => {
   if (alternateUrls) {
     const url = alternateUrls[lang];
-    return url ? new URL(url).pathname : withLocalePath(lang, '/blog');
+    return url ? new URL(url).pathname : withLocalePath(lang, section === 'categories' ? '/categories' : '/blog');
   }
   if (slug && (section === 'tags' || section === 'categories')) {
     const terms = await getTaxonomyByLocale(lang, section);

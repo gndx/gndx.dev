@@ -3,7 +3,7 @@ title: "Creé una app con IA, ¿cómo sé si está lista para producción?"
 description: "Prueba tu app con dos cuentas y datos ficticios. Revisa permisos, envíos duplicados y recuperación antes de invitar a tus primeros usuarios."
 heroImage: '/blog/app-con-ia-a-produccion/portada-es.webp'
 pubDate: '2026-12-25T17:00:00Z'
-categories: ['desarrollo de software', 'inteligencia artificial']
+categories: ['desarrollo de software', 'IA']
 tags: ['vibecoding', 'desarrollo web']
 ---
 

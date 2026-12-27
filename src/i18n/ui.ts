@@ -8,11 +8,11 @@ export const ui = {
       tags: 'Tags',
       categories: 'Categorías',
       viewAll: 'Ver todos',
-      scheduleSession: 'Agendar una sesion',
+      scheduleSession: 'Agendar una sesión',
       tagPrefix: 'Tag',
-      categoryPrefix: 'Categoria',
+      categoryPrefix: 'Categoría',
       postsWithTag: 'Ver posts con el tag',
-      postsWithCategory: 'Ver posts con la categoria'
+      postsWithCategory: 'Artículos de la categoría'
     }
   },
   en: {
@@ -26,21 +26,21 @@ export const ui = {
       tagPrefix: 'Tag',
       categoryPrefix: 'Category',
       postsWithTag: 'View posts with tag',
-      postsWithCategory: 'View posts with category'
+      postsWithCategory: 'Articles in this category'
     }
   },
   pt: {
-    nav: { home: 'Inicio', about: 'Sobre', services: 'Serviços', stack: 'Stack', courses: 'Cursos', mentoring: 'Mentoria' },
+    nav: { home: 'Início', about: 'Sobre', services: 'Serviços', stack: 'Stack', courses: 'Cursos', mentoring: 'Mentoria' },
     labels: {
       blog: 'Blog',
       tags: 'Tags',
       categories: 'Categorias',
       viewAll: 'Ver todos',
-      scheduleSession: 'Agendar sessao',
+      scheduleSession: 'Agendar sessão',
       tagPrefix: 'Tag',
       categoryPrefix: 'Categoria',
       postsWithTag: 'Ver posts com a tag',
-      postsWithCategory: 'Ver posts com a categoria'
+      postsWithCategory: 'Artigos da categoria'
     }
   }
 } as const;

@@ -3,8 +3,8 @@ title: 'Cómo instalar Gemma 4 en tu teléfono (iPhone y Android)'
 description: 'Guía paso a paso para descargar y correr Gemma 4 de forma local en tu iPhone o teléfono Android usando Google AI Edge Gallery.'
 pubDate: '2026-04-06T15:33:00.000Z'
 heroImage: 'https://s3.us-east-1.amazonaws.com/gndx.dev/260406-instalar-gemma-4-en-tu-telefono-portada-es.webp'
-categories: ['IA']
-tags: ['gemma4', 'edge-ai', 'iphone', 'android', 'google']
+categories: ['IA', 'móviles']
+tags: ['gemma4', 'edge-ai', 'iphone', 'android', 'google', 'guía']
 author: ['"gndx"']
 ---
 

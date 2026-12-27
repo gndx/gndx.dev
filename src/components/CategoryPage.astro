@@ -1,0 +1,69 @@
+---
+import Base from '@layouts/Base.astro';
+import TaxonomyPosts from '@components/TaxonomyPosts.astro';
+import { locales, type Locale, withLocalePath } from '@i18n/config';
+import { getTopic } from '@i18n/categories';
+import { getUi } from '@i18n/ui';
+import { filterByTaxonomy, getPostsByLocale, getTaxonomyByLocale } from '@utils/i18nContent';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const topic = getTopic(locale, slug);
+if (!topic) throw new Error(`Missing category metadata for ${locale}/${slug}`);
+const { label, summary } = topic[locale];
+const posts = filterByTaxonomy(await getPostsByLocale(locale), 'categories', slug);
+const labels = getUi(locale).labels;
+const title = {
+  es: `${label} en el blog de Oscar Barajas | GNDX`,
+  en: `${label} on the Oscar Barajas blog | GNDX`,
+  pt: `${label} no blog de Oscar Barajas | GNDX`
+}[locale];
+
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const alternateUrls: Partial<Record<Locale, string>> = {};
+for (const lang of locales) {
+  const translated = topic[lang].slug;
+  const terms = await getTaxonomyByLocale(lang, 'categories');
+  if (terms.some(term => term.slug === translated)) {
+    alternateUrls[lang] = absolute(withLocalePath(lang, `/categories/${translated}`));
+  }
+}
+const crumbs = [
+  { name: 'GNDX', href: withLocalePath(locale) },
+  { name: labels.categories, href: withLocalePath(locale, '/categories') },
+  { name: label, href: Astro.url.pathname }
+];
+const collection = {
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(({ name, href }, i) => ({
+      '@type': 'ListItem', position: i + 1, name, item: absolute(href)
+    }))
+  },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: posts.length,
+    itemListElement: posts.map((post, i) => ({
+      '@type': 'ListItem', position: i + 1, name: post.data.title,
+      url: absolute(withLocalePath(locale, `/blog/${post.slug}`))
+    }))
+  }
+};
+---
+
+<Base standalone locale={locale} meta_title={title} description={summary} alternateUrls={alternateUrls} collection={collection}>
+  <nav aria-label={labels.categories} class="mb-4 flex flex-wrap gap-2 text-sm">
+    {crumbs.map(({ name, href }, i) => i === crumbs.length - 1
+      ? <span aria-current="page">{name}</span>
+      : <><a class="underline underline-offset-4" href={href}>{name}</a><span aria-hidden="true">/</span></>
+    )}
+  </nav>
+  <TaxonomyPosts posts={posts} term={label} prefixLabel={labels.categoryPrefix}
+    subtitle={labels.postsWithCategory} locale={locale}>
+    <p class="mt-4 max-w-prose leading-relaxed">{summary}</p>
+  </TaxonomyPosts>
+</Base>

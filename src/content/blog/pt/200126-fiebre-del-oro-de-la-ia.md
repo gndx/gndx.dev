@@ -6,7 +6,6 @@ heroImage: 'https://s3.us-east-1.amazonaws.com/gndx.dev/gndx_fiebre-ai.png'
 categories:
   - 'IA'
   - 'robô'
-  - 'inteligência artificial'
 authors:
   - 'gndx'
 tags:

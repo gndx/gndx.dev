@@ -4,7 +4,7 @@ description: "Aprende qué significa vibecodear, cómo probar una idea con IA y 
 updatedDate: '2026-12-19'
 pubDate: '2026-02-17T00:03:58.000Z'
 categories:
-  - 'inteligencia artificial'
+  - 'IA'
   - 'vibecoding'
   - 'desarrollo de software'
 authors:

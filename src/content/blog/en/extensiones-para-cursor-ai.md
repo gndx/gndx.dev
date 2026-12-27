@@ -4,7 +4,7 @@ description: 'Cursor AI is completely transformed with the right extensions. Fro
 pubDate: '2025-06-04T01:32:14.086Z'
 heroImage: 'https://s3.us-east-1.amazonaws.com/bricks.lat/gndx_cursos-ai-extensiones.png'
 categories:
-  - 'ia'
+  - 'AI'
 authors:
   - 'gndx'
 tags:

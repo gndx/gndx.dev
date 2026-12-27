@@ -3,7 +3,7 @@ title: 'O que é vibecodear e por que está tão em alta?'
 description: 'Vibecoding é criar software em modo de fluxo com IA para prototipar rápido e validar ideias, mas com dilemas reais quando o projeto vai para produção.'
 pubDate: '2026-02-17T00:03:58.000Z'
 categories:
-  - 'inteligência artificial'
+  - 'IA'
   - 'vibecoding'
   - 'desenvolvimento de software'
 authors:

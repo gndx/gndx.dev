@@ -36,6 +36,7 @@
     "astro": "astro",
     "youtube": "node scripts/youtube.cjs",
     "newpost": "astro-md-generator",
+    "seo:live": "node scripts/verify-seo.mjs",
     "test": "npm run build && node --test tests/*.test.mjs"
   },
   "devDependencies": {

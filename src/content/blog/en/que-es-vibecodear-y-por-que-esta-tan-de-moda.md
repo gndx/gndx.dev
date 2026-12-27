@@ -3,7 +3,7 @@ title: 'What Is Vibecoding and Why Is It So Trendy?'
 description: 'Vibecoding means building software in flow mode with AI to prototype fast and validate ideas quickly, but it brings real tradeoffs when moving to production.'
 pubDate: '2026-02-17T00:03:58.000Z'
 categories:
-  - 'artificial intelligence'
+  - 'AI'
   - 'vibecoding'
   - 'software development'
 authors:

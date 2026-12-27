@@ -1,5 +1,5 @@
 ---
-title: 'Instale Python no MacOS Sonoma'
+title: 'Como instalar Python no macOS Sonoma com pyenv e Homebrew'
 description: 'Aprenda como instalar Python com Pyenv usando Brew no macOS Sonoma. Siga estas etapas para turbinar seu fluxo de trabalho de desenvolvimento.'
 pubDate: '2023-11-12T22:43:17.223Z'
 heroImage: 'https://s3.amazonaws.com/gndx.dev/instalar-python-macos-sonoma.png'
@@ -21,7 +21,8 @@ Se você é apaixonado pelo desenvolvimento em Python, otimizar seu ambiente é 
 
 Pyenv permite gerenciar versões do Python com eficiência, enquanto o Brew simplifica a instalação de ferramentas no macOS. Juntos, eles oferecem uma combinação poderosa para ter controle total sobre seu ambiente de desenvolvimento.
 
-### O que é Brew e por que você deve usá-lo?
+### Etapa 1. Instalar o Homebrew
+
 Homebrew é um gerenciador de pacotes para macOS que simplifica a instalação e gerenciamento de ferramentas e software. Descubra por que esta ferramenta é essencial para otimizar sua experiência de desenvolvimento no macOS.
 
 Antes de começar, certifique-se de ter o Brew instalado. Caso ainda não o tenha, execute o seguinte comando em seu terminal:
@@ -30,7 +31,7 @@ Antes de começar, certifique-se de ter o Brew instalado. Caso ainda não o tenh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-### ## Etapa 2: Instalando o Pyenv
+### Etapa 2: Instalando o Pyenv
 
 Com o Brew instalado, instale o Pyenv com um comando simples:
 
@@ -38,17 +39,19 @@ Com o Brew instalado, instale o Pyenv com um comando simples:
 brew install pyenv
 ```
 
-Em seguida, adicione estas linhas ao seu arquivo de perfil (como `.zshrc` ou `.bashrc`):
+Adicione estas linhas ao arquivo `~/.zshrc` para Zsh ou `~/.bashrc` para Bash.
 
 ```bash
-export PATH="$HOME/.pyenv/bin:$PATH"
-eval "$(pyenv init --path)"
-eval "$(pyenv virtualenv-init -)"
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d "$PYENV_ROOT/bin" ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
 ```
 
-### ## Etapa 3: Instalando Python com Pyenv
+Abra um novo terminal e execute `pyenv --version` para conferir a configuração.
 
-Agora que o Pyenv está configurado, instale a versão do Python necessária. Por exemplo, para Python 3.9.7:
+### Etapa 3: Instalando Python com Pyenv
+
+Agora que o Pyenv está configurado, instale a versão do Python necessária. Por exemplo, para Python 3.12:
 
 ```bash
 pyenv install 3.12
@@ -60,7 +63,7 @@ Defina esta versão como padrão:
 pyenv global 3.12
 ```
 
-### ## Etapa 4: verificação
+### Etapa 4: verificação
 
 Certifique-se de que a instalação foi bem-sucedida:
 

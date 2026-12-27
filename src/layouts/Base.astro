@@ -29,6 +29,7 @@ export interface Props {
   heroPrimaryHeading?: boolean;
   standalone?: boolean;
   blogpost?: boolean;
+  collection?: { breadcrumb: Record<string, unknown>; mainEntity: Record<string, unknown> };
   locale?: Locale;
   articlePublishedTime?: string;
   articleModifiedTime?: string;
@@ -48,6 +49,7 @@ const {
   image,
   noindex,
   blogpost,
+  collection,
   canonical,
   alternateUrls,
   includeHreflang = true,
@@ -112,11 +114,16 @@ const ogLocaleMap: Record<Locale, string> = {
   pt: 'pt_BR'
 };
 const ogLocale = ogLocaleMap[locale];
-const alternateOgLocales = locales.filter((lang) => lang !== locale).map((lang) => ogLocaleMap[lang]);
+const alternateOgLocales = alternateLinks.filter(({ lang }) => lang !== locale).map(({ lang }) => ogLocaleMap[lang]);
 const ogType = blogpost ? 'article' : 'website';
 const personId = `${config.site.base_url}/#person`;
 const websiteId = `${config.site.base_url}/#website`;
 const isProfilePage = pathWithoutLocale === '/' || pathWithoutLocale === '/about/';
+const mentoringCta = {
+  es: '¿Cómo aprovechar al máximo una mentoría?',
+  en: 'How to make the most of mentoring',
+  pt: 'Como aproveitar ao máximo uma mentoria'
+}[locale];
 const websiteLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -141,7 +148,8 @@ const websiteLd = {
       sameAs: social.networks.map((network) => network.url)
     },
     {
-      '@type': isProfilePage ? 'ProfilePage' : 'WebPage',
+      '@type': isProfilePage ? 'ProfilePage' : collection ? 'CollectionPage' : 'WebPage',
+      ...collection,
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: pageTitle,
@@ -271,7 +279,7 @@ const serializedWebsiteLd = JSON.stringify(websiteLd).replace(/</g, '\\u003c');
       <div style='border-bottom: 1px solid var(--nd-border); background: var(--nd-surface); padding: 10px 16px; border-left: 3px solid var(--nd-warning);'>
         <p style='text-align: center; font-size: 14px; font-weight: 500; letter-spacing: 0.01em;'>
           <a href='https://mentor.gndx.dev/' style='color: var(--nd-warning); transition: color 200ms ease;'>
-            ¿Cómo Aprovechar al Máximo una Mentoría? →
+            {mentoringCta} →
           </a>
         </p>
       </div>

@@ -84,22 +84,34 @@ test('Sitemap, canonical URLs, language alternates and article metadata agree', 
   const site = 'https://gndx.dev';
   const listed = new Set([...read('sitemap-0.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]));
   const alternates = new Map();
+  const titles = new Map();
+  const descriptions = new Map();
+  const inbound = new Set();
+  const indexable = new Set(listed);
+  assert.equal(listed.size, read('sitemap-0.xml').match(/<loc>/g).length);
   const articles = new Set(posts.map(post => post.url));
   for (const path of pages) {
     const url = site + path;
     const links = new Map();
     const canonical = [];
     const schemas = [];
-    let robots, image, description;
+    let robots, image, description, title, language;
+    const articleLinks = new Set();
+    const languageMenu = new Map();
     let headings = 0;
     for (const node of elements(parse(read(path.slice(1) + 'index.html')))) {
       if (node.tagName === 'h1') headings++;
+      if (node.tagName === 'title' && !title) title = node.childNodes[0]?.value;
+      if (node.tagName === 'html') language = node.attrs.find(a => a.name === 'lang')?.value;
       if (!['link', 'meta', 'script', 'a'].includes(node.tagName)) continue;
       const a = Object.fromEntries(node.attrs.map(({ name, value }) => [name, value]));
       if (node.tagName === 'a' && a.href) {
         const target = new URL(a.href, url);
         if (target.origin === site && !/\.[^/]+$/.test(target.pathname)) {
-          assert.ok(pages.has(target.pathname.replace(/\/?$/, '/')), path + ' -> ' + target.pathname);
+          assert.ok(pages.has(target.pathname), path + ' -> ' + target.pathname);
+          if (a['data-lang']) languageMenu.set(a['data-lang'], target.href);
+          if (articles.has(target.pathname)) articleLinks.add(target.href);
+          if (indexable.has(url) && !a['data-lang'] && target.pathname !== path) inbound.add(target.pathname);
         }
       }
       if (a.name === 'robots') robots = a.content;
@@ -113,7 +125,32 @@ test('Sitemap, canonical URLs, language alternates and article metadata agree', 
     assert.ok(description && robots, path);
     assert.deepEqual(canonical, [url], path);
     assert.equal(listed.delete(url), !robots.includes('noindex'), path);
-    alternates.set(url, links);
+    if (indexable.has(url)) {
+      assert.ok(title?.trim() && description.trim(), path);
+      for (const [store, value] of [[titles, title], [descriptions, description]]) {
+        assert.ok(!store.has(value), path + ' duplicates ' + store.get(value));
+        store.set(value, path);
+      }
+      assert.equal(language, path.match(/^\/(en|pt)\//)?.[1] ?? 'es', path);
+      assert.equal(links.get(language), url, path);
+      assert.equal(links.get('x-default'), links.get('es'), path);
+      for (const lang of locales) {
+        assert.ok(indexable.has(links.get(lang)), path + ' -> ' + lang);
+        assert.equal(languageMenu.get(lang), links.get(lang), path);
+      }
+      alternates.set(url, links);
+    }
+    if (/\/categories\/[^/]+\/$/.test(path)) {
+      const collection = schemas.flatMap(schema => schema['@graph'] ?? [])
+        .find(item => item['@type'] === 'CollectionPage');
+      assert.equal(collection?.url, url, path);
+      assert.equal(collection.breadcrumb.itemListElement.at(-1).item, url);
+      const list = collection.mainEntity;
+      assert.equal(list['@type'], 'ItemList');
+      assert.ok(list.numberOfItems > 0);
+      assert.equal(list.numberOfItems, list.itemListElement.length);
+      assert.deepEqual(new Set(list.itemListElement.map(item => item.url)), articleLinks, path);
+    }
     if (articles.has(path)) {
       const article = schemas.find(schema => schema['@type'] === 'BlogPosting');
       assert.equal(article.url, url);
@@ -125,8 +162,9 @@ test('Sitemap, canonical URLs, language alternates and article metadata agree', 
   }
   assert.equal(listed.size, 0);
   for (const [url, links] of alternates) {
+    assert.ok(inbound.has(new URL(url).pathname), 'No internal link to ' + url);
     for (const href of links.values()) {
-      assert.ok([...alternates.get(href).values()].includes(url), url + ' -> ' + href);
+      assert.deepEqual(alternates.get(href), links, url + ' -> ' + href);
     }
   }
 });

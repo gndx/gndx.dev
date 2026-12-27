@@ -1,5 +1,5 @@
 ---
-title: 'EV0 Astro Theme'
+title: 'EV0 Astro Theme for blogs and portfolios'
 description: 'Discover EV0 Astro Theme, the web design template that will revolutionize the way you build your blog or online portfolio.'
 pubDate: '2023-09-20T02:19:01.176Z'
 heroImage: 'https://s3.amazonaws.com/gndx.dev/ev0-astro-theme.png'

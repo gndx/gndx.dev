@@ -3,7 +3,7 @@ title: 'La historia del proyecto conocido hoy como OpenClaw'
 description: 'De Clawdbot a Moltbot y finalmente OpenClaw: el recorrido de uno de los proyectos de agentes de IA open source con mayor crecimiento reciente.'
 pubDate: '2026-02-19T18:00:00.000Z'
 heroImage: '/blog-placeholder.jpg'
-categories: ['inteligencia-artificial', 'open-source', 'agentes']
+categories: ['IA', 'open-source', 'agentes']
 authors: ['gndx']
 tags: ['openclaw', 'clawdbot', 'moltbot', 'ia', 'openai']
 ---

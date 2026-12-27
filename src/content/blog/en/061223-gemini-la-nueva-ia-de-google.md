@@ -4,7 +4,7 @@ description: 'In a world where artificial intelligence (AI) is continually makin
 pubDate: '2023-12-06T20:28:08.628Z'
 heroImage: 'https://s3.amazonaws.com/gndx.dev/la-ia-mas-poderosa-gemini-google.png'
 categories:
-  - 'ia'
+  - 'AI'
 authors:
   - 'gndx'
 tags:

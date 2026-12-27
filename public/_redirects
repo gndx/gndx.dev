@@ -113,7 +113,7 @@
 /pt/categories/robô/ /pt/categories/robo/ 301
 /pt/categories/código-aberto/ /pt/categories/codigo-aberto/ 301
 /pt/categories/conferências/ /pt/categories/conferencias/ 301
-/pt/categories/inteligência-artificial/ /pt/categories/inteligencia-artificial/ 301
+/pt/categories/inteligência-artificial/ /pt/categories/ia/ 301
 /pt/categories/nó/ /pt/categories/node/ 301
 /pt/categories/píton/ /pt/categories/python/ 301
 /pt/tags/reagir/ /pt/tags/react/ 301
@@ -164,6 +164,14 @@
 /pt/categories/rob%C3%B4/ /pt/categories/robo/ 301
 /pt/categories/c%C3%B3digo-aberto/ /pt/categories/codigo-aberto/ 301
 /pt/categories/confer%C3%AAncias/ /pt/categories/conferencias/ 301
-/pt/categories/intelig%C3%AAncia-artificial/ /pt/categories/inteligencia-artificial/ 301
+/pt/categories/intelig%C3%AAncia-artificial/ /pt/categories/ia/ 301
 /pt/categories/n%C3%B3/ /pt/categories/node/ 301
 /pt/categories/p%C3%ADton/ /pt/categories/python/ 301
+/categories/inteligencia-artificial/ /categories/ia/ 301
+/en/categories/ia/ /en/categories/ai/ 301
+/en/categories/artificial-intelligence/ /en/categories/ai/ 301
+/pt/categories/inteligencia-artificial/ /pt/categories/ia/ 301
+/pt/categories/open-source/ /pt/categories/codigo-aberto/ 301
+/tags/robo/ /tags/robot/ 301
+/en/tags/robo/ /en/tags/robot/ 301
+/tags/no/ /tags/node/ 301

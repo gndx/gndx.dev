@@ -15,10 +15,9 @@ const getEntrySlug = (post: { slug?: string; id: string }) =>
 
 const loadPostsByLocale = async (locale: Locale) => {
   const posts = await getCollection(collectionByLocale[locale]);
-  for (const post of posts as Array<{ id: string; slug?: string }>) {
-    if (!post.slug) post.slug = getEntrySlug(post);
-  }
-  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return posts
+    .map(post => ({ ...post, slug: getEntrySlug(post) }))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 };
 
 const postsByLocaleCache = new Map<Locale, ReturnType<typeof loadPostsByLocale>>();
